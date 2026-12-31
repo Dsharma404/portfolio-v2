@@ -1,0 +1,7 @@
+repos/
+scratch/
+.agent/
+.agents/
+.gemini/
+.gsd/
+node_modules/

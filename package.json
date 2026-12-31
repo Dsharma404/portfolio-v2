@@ -1,0 +1,16 @@
+{
+  "name": "deepak-sharma-portfolio",
+  "version": "1.0.0",
+  "description": "Deepak Sharma - Software Architect & Engineer Portfolio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "lanyard-badge",
+    "architect"
+  ],
+  "author": "Deepak Sharma",
+  "license": "ISC"
+}
