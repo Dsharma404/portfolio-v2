@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-const ROOT_DIR = __dirname;
+const ROOT_DIR = path.resolve(__dirname, '..');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -25,7 +25,6 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  // Normalize URL and remove query strings
   const parsedUrl = new URL(req.url, `http://${req.headers.host}`);
   let pathname = decodeURIComponent(parsedUrl.pathname);
 
@@ -33,7 +32,6 @@ const server = http.createServer((req, res) => {
     pathname = '/index.html';
   }
 
-  // Resolve safe path within ROOT_DIR
   const safePath = path.normalize(path.join(ROOT_DIR, pathname));
 
   if (!safePath.startsWith(ROOT_DIR)) {

@@ -2,9 +2,9 @@
   "name": "deepak-sharma-portfolio",
   "version": "1.0.0",
   "description": "Deepak Sharma - Software Architect & Engineer Portfolio",
-  "main": "server.js",
+  "main": "scripts/local-server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node scripts/local-server.js"
   },
   "keywords": [
     "portfolio",
