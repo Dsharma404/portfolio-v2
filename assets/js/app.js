@@ -417,7 +417,7 @@ export function initContactForm() {
           ta.select();
           document.execCommand('copy');
           ta.remove();
-        } catch (_) {}
+        } catch (_) { }
       }
       showToast('Email address copied to clipboard!');
     });
