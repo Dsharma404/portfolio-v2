@@ -4,7 +4,9 @@
   "description": "Deepak Sharma - Software Architect & Engineer Portfolio",
   "main": "scripts/local-server.js",
   "scripts": {
-    "start": "node scripts/local-server.js"
+    "start": "node scripts/local-server.js",
+    "build:css": "node scripts/build-css.mjs",
+    "test": "node --test tests/portfolio.test.mjs"
   },
   "keywords": [
     "portfolio",
