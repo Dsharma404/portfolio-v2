@@ -1,67 +1,77 @@
 /* ==========================================================================
-   DEEPAK SHARMA PORTFOLIO — CANONICAL DESIGN SYSTEM STYLESHEET
-   White background, ink text, one cobalt blue accent. Every value is a token.
+   DEEPAK SHARMA PORTFOLIO — CURSOR DESIGN SYSTEM TOKENS & STYLES
+   Warm cream canvas (#f7f7f4), crisp white hairline cards (#ffffff),
+   warm ink (#26251e), weight-400 editorial display, Cursor Orange (#f54e00).
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  /* Surface & Background Tokens */
-  --bg: #FFFFFF;         /* Paper: Page background, long reading, whitespace */
-  --bg-2: #F4F5F7;       /* Mist: Panels, groupings without heavy borders */
-  --bg-3: #E9EBF0;       /* Fog: Hover states, secondary fills */
-  --line: #E3E5EA;       /* Line: Borders, subtle structural dividers */
+  /* Cursor Surface & Canvas Tokens */
+  --bg: #f7f7f4;         /* Warm cream page floor */
+  --bg-card: #ffffff;    /* Pure white card contrast on cream canvas */
+  --bg-2: #fafaf7;       /* Canvas soft / IDE panes / inset panels */
+  --bg-3: #e6e5e0;       /* Surface strong / pill tags */
+  --line: #e6e5e0;       /* Hairline divider */
+  --line-soft: #efeee8;  /* Lighter hairline */
+  --line-strong: #cfcdc4;/* Strong panel / secondary button border */
 
-  /* Typographic & Ink Tokens */
-  --ink: #111214;        /* Ink: Primary text, prominent headings, primary buttons */
-  --ink-2: #55585F;      /* Ink 2: Secondary editorial & descriptive body text */
-  --ink-3: #9A9DA5;      /* Ink 3: Muted text, captions, links like [more] */
+  /* Warm Ink Typographic Tokens */
+  --ink: #26251e;        /* Primary display & heading warm near-black */
+  --ink-2: #5a5852;      /* Default running body text */
+  --ink-3: #807d72;      /* Muted sub-titles & captions */
 
-  /* Accent & Tag Tokens */
-  --cobalt: #2F5BFF;     /* Cobalt: Primary accent, surname, focus ring, action hover */
-  --rose: #E8244C;       /* Rose: Hardware / IoT skill tag */
-  --sky: #2F8DF5;        /* Sky: Agentic Systems / AI skill tag */
+  /* Cursor Brand & Timeline Pastel Tokens */
+  --cobalt: #f54e00;     /* Cursor Orange primary CTA & brand voltage */
+  --primary-active: #d04200;
+  --rose: #cf2d56;       /* Hardware / IoT semantic badge */
+  --sky: #26251e;        /* Neutral dark pill ink */
+  --timeline-thinking: #dfa88f;
+  --timeline-grep: #9fc9a2;
+  --timeline-read: #9fbbe0;
+  --timeline-edit: #c0a8dd;
+  --timeline-done: #c08532;
 
-  /* Typography Families */
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Fira Code", monospace;
+  /* Typography Families (CursorGothic -> Inter weight 400 + JetBrains Mono) */
+  --font-serif: "Inter", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Inter", system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
-  /* Radii Scale */
-  --radius-control: 12px;/* Inputs, code blocks, controls */
-  --radius-card: 20px;   /* Badge, raised cards, panel modules */
-  --radius-pill: 999px;  /* Buttons, tags, status pills */
+  /* Radii Scale (Cursor developer dialect: 8px CTAs, 12px cards) */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
 
-  /* Elevation Shadows */
-  --shadow-raised: 0 24px 60px rgba(20, 24, 40, 0.14);
-  --shadow-panel: 0 4px 16px rgba(20, 24, 40, 0.04);
-  --shadow-hover: 0 16px 36px rgba(20, 24, 40, 0.09);
+  /* Hairline-only depth (no drop shadows per DESIGN.md) */
+  --shadow-raised: none;
+  --shadow-panel: none;
+  --shadow-hover: none;
 }
 
 /* ==========================================================================
-   DARK THEME TOKENS (Obsidian Canvas, Slate Mist, Crisp White Ink, Luminous Cobalt)
+   DARK THEME TOKENS (Warm Obsidian Charcoal + Cursor Orange)
    ========================================================================== */
 html.dark {
-  /* Surface & Background Tokens */
-  --bg: #0D0F14;         /* Obsidian: Page background, deep calm canvas */
-  --bg-2: #151821;       /* Slate Mist: Cards, terminal, drawer, panels */
-  --bg-3: #1F2432;       /* Slate Fog: Active pill fills, hover states */
-  --line: #232838;       /* Subtle dark hairline borders */
+  --bg: #141412;         /* Warm dark canvas */
+  --bg-card: #1b1b18;    /* Elevated card surface */
+  --bg-2: #201f1b;       /* Soft inset pane */
+  --bg-3: #2a2924;       /* Strong fill / hover */
+  --line: #2d2c26;       /* Dark hairline border */
+  --line-soft: #25241f;
+  --line-strong: #424038;
 
-  /* Typographic & Ink Tokens */
-  --ink: #F3F5F9;        /* Pure crisp silver-white for titles & display headings */
-  --ink-2: #9EA5B5;      /* Refined silver-slate for body text & descriptions */
-  --ink-3: #656C7D;      /* Deep muted slate for timestamps & captions */
+  --ink: #f2f1ec;        /* Warm off-white display text */
+  --ink-2: #b3b0a6;      /* Secondary body text */
+  --ink-3: #807d72;      /* Muted timestamps */
 
-  /* Accent & Tag Tokens */
-  --cobalt: #4573FF;     /* Luminous cobalt accent for dark backgrounds */
-  --rose: #FF3864;       /* Luminous hardware / IoT skill tag */
-  --sky: #38BDF8;        /* Luminous agentic systems tag */
+  --cobalt: #f54e00;
+  --primary-active: #ff661a;
+  --rose: #e05275;
+  --sky: #9fbbe0;
 
-  /* Elevation Shadows */
-  --shadow-raised: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 1px rgba(255, 255, 255, 0.08);
-  --shadow-panel: 0 4px 20px rgba(0, 0, 0, 0.35);
-  --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 1px rgba(69, 115, 255, 0.25);
+  --shadow-raised: none;
+  --shadow-panel: none;
+  --shadow-hover: none;
 }
 
 /* Smooth Theme Switching Transition */
@@ -246,151 +256,182 @@ body {
 }
 
 /* ==========================================================================
-   COMPONENT STYLES: BUTTONS, INPUTS, PILLS & SURFACES
+   COMPONENT STYLES: CURSOR BUTTONS, INPUTS, PILLS & HAIRLINE CARDS
    ========================================================================== */
 
-/* Buttons: Sans 600 / 15px, padding 12px 22px, pill radius, active: scale(0.97) */
+/* Primary CTA: Cursor Orange #f54e00, 14px / 500, 10px 18px, 8px radius */
 .btn-primary {
   font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.2;
-  padding: 12px 22px;
-  border-radius: var(--radius-pill);
-  background-color: var(--ink);
-  color: var(--bg);
-  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  min-height: 40px;
+  padding: 10px 18px;
+  border-radius: var(--radius-control);
+  background-color: var(--cobalt);
+  color: #ffffff;
+  border: 1px solid var(--cobalt);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   text-decoration: none;
-  transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 .btn-primary:hover {
-  background-color: var(--cobalt);
-  color: #FFFFFF;
+  background-color: var(--primary-active);
+  border-color: var(--primary-active);
+  color: #ffffff;
 }
 .btn-primary:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
+/* Ink Download CTA (#26251e on #f7f7f4) */
 .btn-accent {
   font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.2;
-  padding: 12px 22px;
-  border-radius: var(--radius-pill);
-  background-color: var(--cobalt);
-  color: #FFFFFF;
-  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  min-height: 40px;
+  padding: 10px 18px;
+  border-radius: var(--radius-control);
+  background-color: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   text-decoration: none;
-  transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+  transition: opacity 0.15s ease, transform 0.12s ease;
 }
 .btn-accent:hover {
-  background-color: #436EFF;
-  color: #FFFFFF;
+  opacity: 0.9;
+  color: var(--bg);
 }
 .btn-accent:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
+/* Secondary White Hairline CTA */
 .btn-ghost {
   font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.2;
-  padding: 12px 22px;
-  border-radius: var(--radius-pill);
-  background-color: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  min-height: 40px;
+  padding: 9px 17px;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-card);
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   text-decoration: none;
-  transition: background-color 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 .btn-ghost:hover {
   background-color: var(--bg-2);
-  border-color: #CBD5E1;
+  border-color: var(--ink-3);
 }
 .btn-ghost:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
-/* Input Fields: Sans 500 / 15px, padding 12px 14px, Mist bg, 1px line, 12px radius */
+/* Input Fields */
 .input-field {
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 500;
-  padding: 12px 14px;
-  background-color: var(--bg-2);
-  border: 1px solid var(--line);
+  font-weight: 400;
+  padding: 12px 16px;
+  height: 44px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
   min-width: 240px;
   color: var(--ink);
   width: 100%;
-  transition: background-color 0.15s ease, border-color 0.15s ease, outline 0.15s ease;
+  transition: border-color 0.15s ease, outline 0.15s ease;
 }
 .input-field:focus {
-  background-color: var(--bg);
+  background-color: var(--bg-card);
   border-color: var(--cobalt);
   outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 .input-field::placeholder {
   color: var(--ink-3);
 }
 
-/* Skill Pills: Sans 600 / 11px, padding 7px 11px, pill radius, white text */
+/* Skill & Agent Timeline Pills */
 .skill-pill {
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 600;
-  padding: 7px 11px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
-  color: #FFFFFF;
+  color: #26251e;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  letter-spacing: 0.02em;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  letter-spacing: 0.04em;
+  box-shadow: none;
 }
 .skill-pill-ai {
-  background-color: #15161A;
-}
-.skill-pill-iot {
-  background-color: var(--rose);
-}
-.skill-pill-agent {
-  background-color: var(--sky);
-}
-.skill-pill-neutral {
   background-color: var(--bg-3);
   color: var(--ink);
   border: 1px solid var(--line);
 }
+.skill-pill-iot {
+  background-color: var(--timeline-thinking);
+  color: #26251e;
+}
+.skill-pill-agent {
+  background-color: var(--timeline-read);
+  color: #26251e;
+}
+.skill-pill-neutral {
+  background-color: var(--bg-2);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
 
-/* Surfaces */
+/* Cursor AI-Action Signature Timeline Pills */
+.cursor-pill-thinking { background-color: var(--timeline-thinking); color: #26251e; }
+.cursor-pill-grep { background-color: var(--timeline-grep); color: #26251e; }
+.cursor-pill-read { background-color: var(--timeline-read); color: #26251e; }
+.cursor-pill-edit { background-color: var(--timeline-edit); color: #26251e; }
+.cursor-pill-done { background-color: var(--timeline-done); color: #ffffff; }
+
+/* Surfaces: Pure white #ffffff cards on warm cream #f7f7f4 canvas, hairline-only depth */
 .surface-page {
   background-color: var(--bg);
   color: var(--ink);
 }
 
 .surface-panel {
-  background-color: var(--bg-2);
+  background-color: var(--bg-card);
   border: 1px solid var(--line);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+}
+.surface-panel .text-\[\#111214\] {
+  color: var(--ink) !important;
+}
+.surface-panel .text-\[\#55585F\] {
+  color: var(--ink-2) !important;
+}
+.surface-panel .text-\[\#9A9DA5\] {
+  color: var(--ink-3) !important;
+}
+.surface-panel .text-\[\#2F5BFF\] {
+  color: var(--cobalt) !important;
 }
 
 .surface-panel-control {
@@ -400,20 +441,20 @@ body {
 }
 
 .surface-raised {
-  background-color: #FFFFFF;
+  background-color: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-raised);
+  box-shadow: none;
 }
 
-/* Hover Cards */
+/* Hover Cards: Hairline contrast, zero shadows */
 .hover-card {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 .hover-card:hover {
-  transform: translateY(-2px);
-  border-color: #CBD5E1;
-  box-shadow: var(--shadow-hover);
+  transform: none;
+  border-color: var(--line-strong);
+  box-shadow: none !important;
 }
 
 /* Active Nav Link Marker */
@@ -591,7 +632,7 @@ html.dark body {
 
 /* Header & Navigation Bar in Dark Mode */
 html.dark header {
-  background-color: rgba(13, 15, 20, 0.88) !important;
+  background-color: rgba(20, 20, 18, 0.92) !important;
   border-bottom-color: var(--line) !important;
 }
 
@@ -639,7 +680,25 @@ html.dark .bg-\[\#FFFFFF\] {
 }
 
 html.dark .bg-white\/90 {
-  background-color: rgba(13, 15, 20, 0.9) !important;
+  background-color: rgba(20, 20, 18, 0.92) !important;
+}
+html.dark .bg-white\/70 {
+  background-color: rgba(27, 27, 24, 0.85) !important;
+}
+html.dark .bg-white\/85 {
+  background-color: rgba(27, 27, 24, 0.9) !important;
+}
+html.dark #hero-identity-showcase .bg-\[\#e6e5e0\] {
+  background-color: var(--bg-3) !important;
+  color: var(--ink) !important;
+}
+html.dark #tc-mode-toggle {
+  background-color: var(--bg-2) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+.text-\[\#2F5BFF\] {
+  color: var(--cobalt) !important;
 }
 
 html.dark .bg-\[\#F4F5F7\] {
@@ -687,45 +746,49 @@ html.dark .decoration-\[\#CBD5E1\] {
   text-decoration-color: var(--ink-3) !important;
 }
 
-/* Buttons in Dark Mode */
+/* Buttons in Dark Mode (Cursor Dark Tokens) */
 html.dark .btn-primary {
-  background-color: var(--ink) !important;
-  color: #0D0F14 !important;
+  background-color: var(--cobalt) !important;
+  border-color: var(--cobalt) !important;
+  color: #ffffff !important;
 }
 html.dark .btn-primary:hover {
-  background-color: var(--cobalt) !important;
-  color: #FFFFFF !important;
+  background-color: var(--primary-active) !important;
+  border-color: var(--primary-active) !important;
+  color: #ffffff !important;
 }
 
 html.dark .btn-accent {
-  background-color: var(--cobalt) !important;
-  color: #FFFFFF !important;
+  background-color: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--bg) !important;
 }
 html.dark .btn-accent:hover {
-  background-color: #5C85FF !important;
+  opacity: 0.9;
 }
 
 html.dark .btn-ghost {
-  border-color: var(--line) !important;
+  background-color: var(--bg-card) !important;
+  border-color: var(--line-strong) !important;
   color: var(--ink) !important;
 }
 html.dark .btn-ghost:hover {
   background-color: var(--bg-2) !important;
-  border-color: var(--line) !important;
+  border-color: var(--ink-3) !important;
 }
 
 /* Inputs & Form Controls in Dark Mode */
 html.dark .input-field,
 html.dark select.input-field,
 html.dark textarea.input-field {
-  background-color: var(--bg-2) !important;
-  border-color: var(--line) !important;
+  background-color: var(--bg-card) !important;
+  border-color: var(--line-strong) !important;
   color: var(--ink) !important;
 }
 html.dark .input-field:focus,
 html.dark select.input-field:focus,
 html.dark textarea.input-field:focus {
-  background-color: #0A0C10 !important;
+  background-color: var(--bg) !important;
   border-color: var(--cobalt) !important;
   outline-color: var(--cobalt) !important;
 }
@@ -739,21 +802,22 @@ html.dark .surface-page {
   color: var(--ink);
 }
 html.dark .surface-panel {
-  background-color: var(--bg-2);
+  background-color: var(--bg-card);
   border-color: var(--line);
+  box-shadow: none !important;
 }
 html.dark .surface-panel-control {
   background-color: var(--bg-2);
   border-color: var(--line);
 }
 html.dark .surface-raised {
-  background-color: #151821;
+  background-color: var(--bg-card);
   border-color: var(--line);
-  box-shadow: var(--shadow-raised);
+  box-shadow: none;
 }
 html.dark .hover-card:hover {
-  border-color: var(--line);
-  box-shadow: var(--shadow-hover);
+  border-color: var(--line-strong);
+  box-shadow: none !important;
 }
 
 /* Terminal Simulator in Dark Mode */
@@ -938,50 +1002,103 @@ html.dark .footer-link:hover {
   background-size: 100% 4px, 6px 100%;
 }
 
+/* ========================================================================= */
+/* CURSOR EDITORIAL HERO & CARD OVERRIDES (Warm Cream + Hairline Depth)      */
+/* ========================================================================= */
+
+header {
+  background-color: rgba(247, 247, 244, 0.92) !important;
+  border-bottom-color: var(--line) !important;
+}
+
 #hero-identity-showcase {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F8F9FB 50%, #F1F4F9 100%);
-  border-color: #E3E5EA;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease;
 }
 
 #hero-identity-showcase:hover {
-  box-shadow: 0 16px 36px rgba(20, 24, 40, 0.08);
+  border-color: var(--line-strong) !important;
+  box-shadow: none !important;
+}
+
+#hero-name-title {
+  font-family: var(--font-sans) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.05 !important;
+  color: var(--ink) !important;
+}
+
+#hero-name-title span {
+  color: var(--cobalt) !important;
+}
+
+#hero-identity-showcase .spec-pill {
+  background-color: var(--bg-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-control) !important;
+  box-shadow: none !important;
+}
+
+#hero-identity-showcase .spec-pill .spec-title {
+  color: var(--ink) !important;
+  font-weight: 600 !important;
 }
 
 html.dark #hero-identity-showcase {
-  background: linear-gradient(135deg, #11141C 0%, #151824 50%, #0E1118 100%) !important;
-  border-color: #232838 !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(47, 91, 255, 0.05) !important;
+  background: var(--bg-card) !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
 }
 
 html.dark #hero-name-title {
-  color: #F3F5F9 !important;
+  color: var(--ink) !important;
 }
 
 html.dark #hero-name-title span {
-  color: #4573FF !important;
+  color: var(--cobalt) !important;
 }
 
 html.dark #hero-identity-showcase p {
-  color: #9EA5B5 !important;
+  color: var(--ink-2) !important;
 }
 
 html.dark #hero-identity-showcase .spec-pill {
-  background-color: #181C28 !important;
-  border-color: #232838 !important;
+  background-color: var(--bg-2) !important;
+  border-color: var(--line) !important;
 }
 
 html.dark #hero-identity-showcase .spec-pill .spec-title {
-  color: #F3F5F9 !important;
+  color: var(--ink) !important;
 }
 
 html.dark #hero-identity-showcase .btn-ghost {
-  background-color: #181C28 !important;
-  border: 1px solid #232838 !important;
-  color: #F3F5F9 !important;
+  background-color: var(--bg-2) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--ink) !important;
 }
 
 html.dark #hero-identity-showcase .btn-ghost:hover {
-  background-color: #232838 !important;
-  border-color: var(--cobalt) !important;
+  background-color: var(--bg-3) !important;
+  border-color: var(--ink-3) !important;
+}
+
+/* Editorial secondary headings & cards consistency */
+.kinetic-hero-title {
+  font-family: var(--font-sans) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.1 !important;
+}
+
+#site-footer {
+  background-color: var(--bg) !important;
+  border-top-color: var(--line) !important;
+}
+#site-footer .footer-bottom-bar {
+  background-color: var(--bg) !important;
+  border-top-color: var(--line) !important;
 }
