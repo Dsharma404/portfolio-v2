@@ -424,10 +424,29 @@ export function initContactForm() {
   }
 
   if (form) {
+    const statusBox = document.getElementById('form-dispatch-status');
+    const statusNote = document.getElementById('form-dispatch-note');
+    const mailtoLink = document.getElementById('form-mailto-link');
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('form-name')?.value || 'Guest';
-      showToast(`Thank you, ${name}! Your inquiry has been dispatched.`);
+      const name = (document.getElementById('form-name')?.value || 'Guest').trim();
+      const email = (document.getElementById('form-email')?.value || '').trim();
+      const typeEl = document.getElementById('form-type');
+      const inquiryLabel = typeEl?.options?.[typeEl.selectedIndex]?.text || 'General Inquiry';
+      const msg = (document.getElementById('form-message')?.value || '').trim();
+
+      const subject = encodeURIComponent(`[Portfolio Inquiry] ${inquiryLabel} — ${name}`);
+      const body = encodeURIComponent(`From: ${name} (${email})\nType: ${inquiryLabel}\n\n${msg}`);
+      const mailtoHref = `mailto:${PORTFOLIO_DATA.profile.email}?subject=${subject}&body=${body}`;
+
+      if (mailtoLink) mailtoLink.setAttribute('href', mailtoHref);
+      if (statusNote) {
+        statusNote.textContent = `Draft ready for ${name}: static hosting has no server mailer, so use the mailto link below to send via your email app.`;
+      }
+      if (statusBox) statusBox.classList.remove('hidden');
+
+      showToast(`Email draft prepared for ${PORTFOLIO_DATA.profile.email}.`);
       form.reset();
     });
   }

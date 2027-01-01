@@ -1543,11 +1543,11 @@
                 <span class="text-[#0972DD]">↗</span>
               </a>
 
-              <button type="button" onclick="window.showToast('Resume PDF asset will be linked upon host deployment.')"
-                class="w-full flex items-center justify-between py-3 border-b border-black/10 text-[14px] text-[#111111] hover:text-[#0972DD] transition-colors cursor-pointer text-left">
+              <a id="download-resume-link" href="assets/Deepak-Sharma-Resume.pdf" download="Deepak-Sharma-Resume.pdf"
+                class="w-full flex items-center justify-between py-3 border-b border-black/10 text-[14px] text-[#111111] hover:text-[#0972DD] transition-colors">
                 <span>Download Official Resume [PDF]</span>
-                <span class="text-[#0972DD]">↓</span>
-              </button>
+                <span class="text-[#0972DD]" aria-hidden="true">↓</span>
+              </a>
             </div>
           </div>
 
@@ -1594,6 +1594,13 @@
               <button type="submit" class="btn-primary">
                 Transmit Inquiry →
               </button>
+
+              <div id="form-dispatch-status" role="status" aria-live="polite" class="hidden border border-black/15 bg-[#EEEEEE] p-4 space-y-2 text-[13px] text-[#111111]">
+                <div id="form-dispatch-note" class="font-medium"></div>
+                <div>
+                  <a id="form-mailto-link" href="mailto:ds269202@gmail.com" class="link-blue-mist font-medium underline">Open pre-filled draft in email client →</a>
+                </div>
+              </div>
             </form>
           </div>
 
@@ -1658,7 +1665,7 @@
               <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"
                   class="augen-footer-link">LinkedIn</a></li>
               <li><a href="mailto:ds269202@gmail.com" class="augen-footer-link">ds269202@gmail.com</a></li>
-              <li><a href="#/contact" class="augen-footer-link">Resume</a></li>
+              <li><a href="assets/Deepak-Sharma-Resume.pdf" download="Deepak-Sharma-Resume.pdf" class="augen-footer-link">Resume (PDF)</a></li>
             </ul>
           </div>
         </div>
