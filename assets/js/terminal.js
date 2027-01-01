@@ -36,10 +36,10 @@ export function initTerminal() {
   <div class="text-[#2F5BFF] font-bold tracking-wide">[CLAUDE-MEM // PERSISTENT DEVELOPER MEMORY STREAM]</div>
   <div class="text-[#55585F] dark:text-[#9EA5B5]">Chronological state-space distillation & architectural decision record:</div>
   <div class="pl-2 space-y-0.5 text-[11px]">
-    <div><span class="text-sky-400 font-mono">├─ [2024-Q4] M04:</span> Transition Carousel 2 liquid elastic spline engine deployed at 60 FPS.</div>
-    <div><span class="text-sky-400 font-mono">├─ [2024-Q3] M03:</span> Custom Model Context Protocol (MCP) server & n8n webhook automation live.</div>
-    <div><span class="text-sky-400 font-mono">├─ [2024-Q2] M02:</span> Industrial IoT telemetry pipeline with 5-point rolling median edge filter.</div>
-    <div><span class="text-sky-400 font-mono">├─ [2024-Q1] M01:</span> ESP32-S3 wearable AI prototype with FreeRTOS multi-core task scheduling.</div>
+    <div><span class="text-sky-400 font-mono">├─ [2026-H2] M04:</span> ESP32-S3 AI Smart Glasses (7th Sem Final Year Project · 29-6-2026 to 30-11-2026).</div>
+    <div><span class="text-sky-400 font-mono">├─ [2025]    M03:</span> Technical Ghostwriting &amp; AI Systems Authority at RapidXAI.</div>
+    <div><span class="text-sky-400 font-mono">├─ [2024-Q3] M02:</span> Custom Model Context Protocol (MCP) server &amp; n8n webhook automation live.</div>
+    <div><span class="text-sky-400 font-mono">├─ [2024-Q2] M01:</span> Industrial IoT telemetry pipeline with 5-point rolling median edge filter.</div>
     <div><span class="text-sky-400 font-mono">└─ [2023-Q3] M00:</span> B.Tech Industrial IoT Engineering curriculum initiated @ PCE Nagpur.</div>
   </div>
 </div>`,

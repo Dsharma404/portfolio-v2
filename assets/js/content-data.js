@@ -52,9 +52,9 @@ export const PORTFOLIO_DATA = {
     {
       id: "smart-glasses",
       title: "ESP32-S3 AI Smart Glasses Prototype",
-      tagline: "A wearable edge-computing hardware prototype integrating optical capture, voice recording, and low-latency cloud multimodal AI inference.",
+      tagline: "7th Sem Final Year Project (29-6-2026 to 30-11-2026) — Wearable edge-computing hardware prototype integrating optical capture, voice recording, and low-latency cloud multimodal AI inference.",
       category: "Edge & IoT",
-      status: "Hardware Prototype & Bench Validation",
+      status: "7th Sem Final Year Project · 29-6-2026 to 30-11-2026",
       featured: true,
       accent: "amber",
       image: "assets/images/carousel/tc_01_smart_glasses.jpg",
@@ -299,17 +299,58 @@ export const PORTFOLIO_DATA = {
         "Streaming anomaly scoring integrated directly into the MQTT telemetry ingestion broker"
       ],
       learnings: "Acquired deep practical insight into feature engineering for time-series sensor telemetry and unsupervised machine learning architectures."
+    },
+    {
+      id: "ghostwriting-2025",
+      title: "Technical Ghostwriting at RapidXAI (2025)",
+      tagline: "AI systems technical ghostwriting, executive thought leadership, and client account publishing execution across LLM and agentic engineering topics in 2025.",
+      category: "Technical Ghostwriting · AI Systems",
+      status: "2025 · RapidXAI Engagement",
+      featured: true,
+      accent: "emerald",
+      image: "",
+      summary: "2025 Technical Ghostwriting & Account Management engagement translating modern LLM architectures, MCP tooling, and applied AI workflows into high-authority technical deliverables.",
+      tech: ["Technical Ghostwriting", "LLM Architectures", "Agentic Workflows", "Account Management", "Editorial QA", "Developer Docs"],
+      problem: "AI founders and engineering leaders need deeply accurate technical writing and documentation that resonates with both developers and decision-makers, without generic marketing fluff.",
+      solution: "Structured technical research pipelines converting papers, repos, and engineering interviews into publication-ready articles, architecture breakdowns, and predictable multi-client delivery schedules.",
+      architectureAscii: `+-----------------------------------------------------------------------+
+|             2025 TECHNICAL GHOSTWRITING WORKFLOW (RAPIDXAI)           |
+|                                                                       |
+|  [Technical Research] ---> [Voice & Positioning] ---> [Arch Drafts]   |
+|  (LLMs / MCP / Agents)      (Founder Persona)        (Code & Flows)  |
+|                                                           |           |
+|  [Client Sign-off & Publishing] <--- [Editorial Accuracy QA] <-------+  |
++-----------------------------------------------------------------------+`,
+      challenges: [
+        {
+          issue: "Technical Depth vs. Executive Clarity",
+          resolution: "Paired concrete system architecture explanations and workflow diagrams with sharp strategic framing so posts stayed credible to senior engineers while driving client growth goals."
+        },
+        {
+          issue: "Consistent Multi-Account Delivery",
+          resolution: "Managed editorial calendars, feedback loops, and technical accuracy reviews across concurrent accounts to guarantee zero missed publishing windows in 2025."
+        }
+      ],
+      implemented: [
+        "Deep-dive technical ghostwriting on LLMs, RAG, and agentic AI workflows",
+        "Founder-voice technical positioning and structured editorial pipelines",
+        "End-to-end client account communication and deliverable QA in 2025"
+      ],
+      planned: [
+        "Interactive engineering case-study series bridging IIoT and Agentic AI"
+      ],
+      learnings: "Sharpened technical synthesis, concise engineering storytelling, and direct client account execution in fast-moving AI teams."
     }
   ],
 
   experience: {
     roles: [
       {
-        title: "Technical Content Specialist & Account Management",
+        title: "Technical Ghostwriting & Account Management",
         company: "RapidXAI",
         type: "Engagement / Contract",
-        period: "2024",
-        summary: "Authored high-impact technical documentation, deconstructing complex artificial intelligence concepts, modern LLM architectures, and agentic frameworks for developer and executive audiences. Managed client account deliverables, publishing roadmaps, and technical accuracy reviews."
+        period: "2025",
+        summary: "Authored high-impact technical ghostwriting and documentation in 2025, deconstructing complex artificial intelligence concepts, modern LLM architectures, and agentic frameworks for developer and executive audiences. Managed client account deliverables, publishing roadmaps, and technical accuracy reviews."
       },
       {
         title: "Independent Full-Stack & Micro-IoT Engineer",
@@ -329,8 +370,8 @@ export const PORTFOLIO_DATA = {
     timeline: [
       { year: "2023", title: "Commenced B.Tech in Industrial IoT Engineering", desc: "Priyadarshini College of Engineering, Nagpur. Focus on C++, circuit theory, and microprocessors." },
       { year: "2023–2024", title: "Full-Stack Expansion & Embedded Telemetry", desc: "Mastered TypeScript, React, and REST APIs. Integrated ESP32 nodes with MQTT brokers and web dashboards." },
-      { year: "2024", title: "Technical Content & Account Management at RapidXAI", desc: "Authored technical AI documentation and managed client technical communications." },
-      { year: "2024–Present", title: "Advanced Applied AI & Wearable Edge Computing", desc: "Engineered ESP32-S3 AI Smart Glasses prototype, custom MCP servers, and ML anomaly pipelines." },
+      { year: "2025", title: "Technical Ghostwriting & Account Management at RapidXAI", desc: "Authored technical AI ghostwriting, research documentation, and managed client technical communications." },
+      { year: "29 Jun 2026 – 30 Nov 2026", title: "7th Sem Final Year Project: ESP32-S3 AI Smart Glasses", desc: "Engineered ESP32-S3 AI Smart Glasses prototype alongside custom MCP servers and ML anomaly pipelines." },
       { year: "2027", title: "Projected B.Tech Graduation", desc: "Targeting high-impact Software Engineering, AI Systems, or IoT Platform roles." }
     ]
   },
