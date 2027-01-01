@@ -145,8 +145,35 @@ export function initLanyardBadge() {
 
   window.addEventListener('resize', updateDimensions);
   window.addEventListener('hashchange', () => setTimeout(updateDimensions, 60));
+  if (stage && 'ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => updateDimensions());
+    ro.observe(stage);
+  }
 
   root.addEventListener('dragstart', (e) => e.preventDefault());
+
+  // Keyboard alternative for pointer drag: Left/Right arrows apply swing impulse; Enter/Space resets to rest
+  root.addEventListener('keydown', (e) => {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (reduced) {
+        const tilt = e.key === 'ArrowLeft' ? -8 : 8;
+        cardAngle = tilt;
+        renderFrame(1.0);
+        return;
+      }
+      isActive = true;
+      const impulse = e.key === 'ArrowLeft' ? -14 : 14;
+      prevComX = comX + impulse;
+      velTiltY += impulse * 10;
+      wakePhysicsLoop();
+    } else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+      if (e.key !== 'Escape') e.preventDefault();
+      snapToRest();
+      renderFrame(1.0);
+    }
+  });
 
   function handleStart(e) {
     if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;

@@ -3,629 +3,467 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deepak Sharma | Full-Stack Developer, AI & Industrial IoT Engineer</title>
+  <title>Deepak Sharma | Full-Stack Developer, AI &amp; Industrial IoT Engineer</title>
+  <meta name="theme-color" content="#FDFDFD">
   <meta name="description" content="Personal developer portfolio of Deepak Sharma. Engineering at the intersection of embedded IoT telemetry, scalable web platforms, and applied AI systems.">
   
-  <!-- Google Fonts: Inter (CursorGothic substitute) + JetBrains Mono -->
+  <!-- Preload Portrait Asset -->
+  <link rel="preload" as="image" href="assets/images/portrait/portrait.webp" type="image/webp" fetchpriority="high">
+
+  <!-- Google Fonts: Inter Tight (300-500) + Inter fallback + Fira Code (non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter+Tight:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter+Tight:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 
-  <!-- Tailwind CSS & Custom Stylesheet -->
-  <script>
-    tailwind = {
-      config: {
-        darkMode: 'class'
-      }
-    };
-  </script>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=6">
+  <!-- Compiled Utilities & Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.min.css?v=1">
 </head>
-<body class="bg-[#f7f7f4] text-[#26251e] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-[#f54e00] selection:text-white">
+<body class="bg-[#FDFDFD] text-[#111111] font-sans antialiased min-h-screen flex flex-col justify-between">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- ===================================================================== -->
-  <!-- 1. GLOBAL NAVIGATION BAR                                              -->
+  <!-- 1. GLOBAL NAVIGATION BAR (FIXED CENTERED PILL + MOBILE OVERLAY)       -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 border-b border-[#E3E5EA] transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between">
-      
-      <!-- Desktop Nav Links (6 Core Pages) -->
-      <nav class="hidden md:flex items-center gap-1.5 font-sans">
-        <a href="#/" data-route="home" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-[#55585F] hover:text-[#111214] hover:bg-[#F4F5F7] transition-colors">Home</a>
-        <a href="#/about" data-route="about" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-[#55585F] hover:text-[#111214] hover:bg-[#F4F5F7] transition-colors">About</a>
-        <a href="#/projects" data-route="projects" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-[#55585F] hover:text-[#111214] hover:bg-[#F4F5F7] transition-colors">Projects</a>
-        <a href="#/experience" data-route="experience" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-[#55585F] hover:text-[#111214] hover:bg-[#F4F5F7] transition-colors">Experience</a>
-        <a href="#/skills" data-route="skills" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-[#55585F] hover:text-[#111214] hover:bg-[#F4F5F7] transition-colors">Skills</a>
-        <a href="#/contact" data-route="contact" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-[#55585F] hover:text-[#111214] hover:bg-[#F4F5F7] transition-colors">Contact</a>
+  <header id="site-nav" class="site-nav-header nav-tone-light">
+    <div class="nav-cluster">
+      <!-- Monogram Button -->
+      <a href="#/" data-route="home" id="nav-monogram" class="nav-monogram" aria-label="DS — Deepak Sharma Home">
+        DS
+      </a>
+
+      <!-- Desktop Translucent Nav Bar -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex nav-pill-bar">
+        <a href="#/" data-route="home" class="nav-link nav-pill-link">Home</a>
+        <a href="#/about" data-route="about" class="nav-link nav-pill-link">About</a>
+        <a href="#/projects" data-route="projects" class="nav-link nav-pill-link">Projects</a>
+        <a href="#/experience" data-route="experience" class="nav-link nav-pill-link">Experience</a>
+        <a href="#/skills" data-route="skills" class="nav-link nav-pill-link">Skills</a>
+        <a href="#/contact" data-route="contact" class="nav-link nav-pill-link">Contact</a>
       </nav>
 
-      <!-- Right Header Actions (Status, Theme Toggle, Contact Action) -->
-      <div class="flex items-center gap-3 ml-auto md:ml-0">
-        
-        <!-- Status Indicator Pill -->
-        <div class="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F5F7] border border-[#E3E5EA] text-[#55585F] text-xs font-medium">
-          <span class="w-2 h-2 rounded-full bg-[#2F5BFF] animate-pulse"></span>
-          <span>Open to Roles</span>
-        </div>
-
-        <!-- Theme Toggle Button -->
-        <button id="theme-toggle" class="w-9 h-9 rounded-full border border-[#E3E5EA] hover:border-[#CBD5E1] bg-[#F4F5F7] flex items-center justify-center text-xs transition-colors" title="Toggle Theme">
-          🌙
-        </button>
-
-        <!-- Direct CTA -->
-        <a href="#/contact" class="hidden sm:inline-flex btn-primary !py-2 !px-4 text-xs">
-          <span>Get in Touch</span>
-          <span>→</span>
-        </a>
-
-        <!-- Mobile Menu Toggle -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full border border-[#E3E5EA] text-[#111214] hover:bg-[#F4F5F7]">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-          </svg>
-        </button>
-
-      </div>
-
+      <!-- Mobile Menu Trigger -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden nav-mobile-trigger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span>Menu</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M2.5 5.5h11M2.5 10.5h11" />
+        </svg>
+      </button>
     </div>
 
-    <!-- Mobile Drawer Navigation -->
-    <div id="mobile-drawer" class="md:hidden hidden bg-white border-b border-[#E3E5EA] px-6 py-4 space-y-2 text-sm font-sans">
-      <a href="#/" data-route="home" class="nav-link block py-2 text-[#55585F] hover:text-[#111214] border-b border-[#F4F5F7]">Home</a>
-      <a href="#/about" data-route="about" class="nav-link block py-2 text-[#55585F] hover:text-[#111214] border-b border-[#F4F5F7]">About Me</a>
-      <a href="#/projects" data-route="projects" class="nav-link block py-2 text-[#55585F] hover:text-[#111214] border-b border-[#F4F5F7]">Projects (5 Case Studies)</a>
-      <a href="#/experience" data-route="experience" class="nav-link block py-2 text-[#55585F] hover:text-[#111214] border-b border-[#F4F5F7]">Experience & Timeline</a>
-      <a href="#/skills" data-route="skills" class="nav-link block py-2 text-[#55585F] hover:text-[#111214] border-b border-[#F4F5F7]">Technical Skills</a>
-      <a href="#/contact" data-route="contact" class="nav-link block py-2 text-[#55585F] hover:text-[#111214]">Contact & Inquiries</a>
-    </div>
+    <!-- Home-Top Announcement Pill (slides down from behind nav) -->
+    <a id="hero-announcement" href="#/contact" class="hero-announcement">
+      <span>Open to roles — get in touch</span>
+      <span class="hero-announcement-arrow" aria-hidden="true">
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.5 6h7M6.5 3l3 3-3 3" />
+        </svg>
+      </span>
+    </a>
   </header>
+
+  <!-- Full-Screen Mobile Drawer Navigation -->
+  <div id="mobile-drawer" class="mobile-nav-overlay hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="flex items-center justify-between">
+      <a href="#/" data-route="home" class="w-11 h-11 rounded-full bg-[#EEEEEE] text-[#111111] flex items-center justify-center text-xs font-medium">DS</a>
+      <button id="mobile-menu-close" type="button" class="h-11 px-4 rounded-xl bg-[#EEEEEE] text-[#111111] text-xs font-medium" aria-label="Close navigation menu">
+        Close
+      </button>
+    </div>
+
+    <nav class="flex flex-col my-auto" aria-label="Mobile Navigation Links">
+      <a href="#/" data-route="home" class="nav-link mobile-overlay-link"><span>Home</span><span class="text-xs text-[#737373]">01</span></a>
+      <a href="#/about" data-route="about" class="nav-link mobile-overlay-link"><span>About</span><span class="text-xs text-[#737373]">02</span></a>
+      <a href="#/projects" data-route="projects" class="nav-link mobile-overlay-link"><span>Projects (6 Case Studies)</span><span class="text-xs text-[#737373]">03</span></a>
+      <a href="#/experience" data-route="experience" class="nav-link mobile-overlay-link"><span>Experience</span><span class="text-xs text-[#737373]">04</span></a>
+      <a href="#/skills" data-route="skills" class="nav-link mobile-overlay-link"><span>Skills</span><span class="text-xs text-[#737373]">05</span></a>
+      <a href="#/contact" data-route="contact" class="nav-link mobile-overlay-link border-b-0"><span>Contact</span><span class="text-xs text-[#737373]">06</span></a>
+    </nav>
+
+    <div class="text-xs text-[#737373] flex items-center justify-between pt-4 border-t border-black/10">
+      <span>Deepak Sharma</span>
+      <span>ds269202@gmail.com</span>
+    </div>
+  </div>
+
+  <!-- Fixed mid-left scroll-to-top square button (hidden while in Hero) -->
+  <button id="scroll-top-btn" type="button" class="scroll-top-square" aria-label="Scroll back to top">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 11.5v-9M3 6.5l4-4 4 4" />
+    </svg>
+  </button>
 
   <!-- ===================================================================== -->
   <!-- 2. MAIN APPLICATION CONTENT (6 DEDICATED VIEWS)                       -->
   <!-- ===================================================================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10">
+  <main id="main-content" tabindex="-1" class="flex-1 w-full">
 
     <!-- ------------------------------------------------------------------- -->
     <!-- VIEW 1: HOME PAGE                                                   -->
     <!-- ------------------------------------------------------------------- -->
-    <section id="view-home" class="space-y-16">
+    <section id="view-home">
       
       <!-- ================================================================= -->
-      <!-- 00. HERO IDENTITY SHOWCASE: CURSOR EDITORIAL STYLE                -->
+      <!-- 01. FULL-VIEWPORT HERO (Matching reference/target-hero.png)       -->
       <!-- ================================================================= -->
-      <section id="hero-identity-showcase" class="w-full rounded-[12px] border border-[#e6e5e0] dark:border-[#2d2c26] overflow-hidden p-8 sm:p-14 relative">
+      <section id="hero" class="hero-augen" data-nav-tone="light" aria-label="Hero">
         
-        <div class="relative z-10 max-w-5xl mx-auto">
-          
-          <!-- Editorial Typographic Statement -->
-          <div class="space-y-6 text-left">
-            
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e6e5e0] dark:bg-[#2a2924] text-[11px] font-mono font-semibold tracking-wider uppercase text-[#26251e] dark:text-[#f2f1ec]">
-                <span class="w-2 h-2 rounded-full bg-[#f54e00]"></span>
-                <span>(00) Creative Technologist &amp; Architect</span>
-              </span>
-              <span class="px-2.5 py-1 rounded-full bg-[#9fc9a2] text-[#26251e] text-[11px] font-mono font-semibold tracking-wider uppercase">
-                ● Online
-              </span>
-            </div>
+        <!-- Centered Monochrome Cutout Portrait -->
+        <div class="hero-portrait-wrap">
+          <picture>
+            <source srcset="assets/images/portrait/portrait.webp" type="image/webp">
+            <img src="assets/images/portrait/portrait.png" alt="Portrait of Deepak Sharma" width="863" height="985" class="hero-portrait" decoding="async" fetchpriority="high">
+          </picture>
+        </div>
 
-            <!-- Cursor Editorial Display Headline (Weight 400, tight negative tracking) -->
-            <div class="space-y-2">
-              <h1 id="hero-name-title" class="text-5xl sm:text-6xl lg:text-[72px] font-normal tracking-[-0.03em] text-[#26251e] leading-[1.08]">
-                Deepak <span class="text-[#f54e00]">Sharma</span>
-              </h1>
-              <div class="text-xs sm:text-[13px] font-mono tracking-wider text-[#807d72] uppercase pt-1">
-                Full-Stack Developer · Applied AI Systems · Industrial IoT Engineer
-              </div>
-            </div>
+        <!-- Bottom-Left Minimal Editorial Block -->
+        <div class="hero-copy-block">
+          <p class="hero-name">Deepak Sharma</p>
+          <h1 class="hero-headline">
+            <span class="hero-word">Silicon</span>
+            <span class="hero-word">to</span>
+            <span class="hero-word">Cloud.</span>
+          </h1>
 
-            <!-- Narrative Bio -->
-            <p class="font-sans text-base sm:text-lg text-[#5a5852] leading-relaxed max-w-2xl">
-              Engineering high-resilience systems at the boundary where physical sensor silicon meets cloud intelligence. Currently pursuing a B.Tech in Industrial Internet of Things (IIoT) at PCE.
-            </p>
-
-            <!-- Quick Specs / Hairline IDE Cards -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
-              <div class="spec-pill p-3.5 rounded-[8px] bg-[#fafaf7] border border-[#e6e5e0]">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-[#807d72] mb-0.5">Focus Domain</div>
-                <div class="spec-title text-xs font-semibold text-[#26251e]">IIoT &amp; Embedded AI</div>
-              </div>
-              <div class="spec-pill p-3.5 rounded-[8px] bg-[#fafaf7] border border-[#e6e5e0]">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-[#807d72] mb-0.5">Base Location</div>
-                <div class="spec-title text-xs font-semibold text-[#26251e]">Nagpur, MH, India</div>
-              </div>
-              <div class="spec-pill p-3.5 rounded-[8px] bg-[#fafaf7] border border-[#e6e5e0] col-span-2 sm:col-span-1">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-[#807d72] mb-0.5">Education</div>
-                <div class="spec-title text-xs font-semibold text-[#f54e00]">B.Tech IIoT @ PCE</div>
-              </div>
-            </div>
-
-            <!-- Action CTAs (Cursor 8px Radius) -->
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#/projects" class="btn-primary">
-                Inspect Flagship Systems →
-              </a>
-              <a href="#/about" class="btn-ghost">
-                View Interactive Lanyard Hero ↗
-              </a>
-              <a href="#/contact" class="btn-ghost">
-                Contact &amp; Hire
-              </a>
-            </div>
-
+          <div class="hero-explore-row">
+            <span class="hero-explore-label">Explore</span>
+            <button type="button" class="explore-chip" data-explore-project="smart-glasses">Embedded</button>
+            <button type="button" class="explore-chip" data-explore-project="agentic-mcp">Agentic AI</button>
+            <button type="button" class="explore-chip" data-explore-project="fullstack-saas">Full-Stack</button>
           </div>
 
+          <button id="hero-scroll-btn" type="button" class="hero-scroll-pill" aria-label="Scroll to overview">
+            <svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 1.5v9M2 7.5l3 3 3-3" />
+            </svg>
+          </button>
         </div>
 
       </section>
 
       <!-- ================================================================= -->
-      <!-- UPPER SHOWCASE BANNER: MOTION GRAPHICS TRANSITION CAROUSEL 2      -->
-      <!-- 3D Orbital Ring + Organic Liquid Elastic Spline Connected Stream  -->
+      <!-- 02. OVERVIEW BAND (--mist #EEEEEE)                                -->
       <!-- ================================================================= -->
-      <div class="relative w-full rounded-[12px] overflow-hidden border border-[#e6e5e0] dark:border-[#2d2c26] bg-white dark:bg-[#1b1b18]">
-        
-        <!-- Showcase Top Header Bar -->
-        <div class="px-5 sm:px-8 py-3.5 border-b border-[#E3E5EA] dark:border-[#232838] flex items-center justify-between bg-white/70 dark:bg-[#151821]/70 backdrop-blur-md">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2 h-2 rounded-full bg-[#2F5BFF] animate-pulse"></span>
-            <span class="text-[11px] font-mono uppercase tracking-wider text-[#55585F] dark:text-[#9EA5B5] font-semibold">
-              (01) FLAGSHIP SYSTEMS & HARDWARE-SOFTWARE INTEGRATION
-            </span>
-          </div>
-          
-          <div class="flex items-center gap-3">
-            <!-- Mode Toggle Pill Button -->
-            <button id="tc-mode-toggle" class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border border-[#E3E5EA] dark:border-[#232838] bg-white dark:bg-[#1E2330] text-[#111214] dark:text-[#F3F5F9] hover:border-[#2F5BFF] dark:hover:border-[#4573FF] shadow-2xs hover:shadow-xs transition-all flex items-center gap-1.5 cursor-pointer active:scale-95" title="Switch between 3D Ring and Vertical Stream">
-              ● Switch to 3D Ring
-            </button>
+      <section id="home-overview" class="band-mist" data-nav-tone="light" aria-label="Overview">
+        <div class="band-inner">
+          <div class="editorial-split">
+            <div class="reveal-el">
+              <span class="section-label-muted">Overview</span>
+            </div>
+            <div class="space-y-8 reveal-el">
+              <p class="statement-lead">
+                I build systems that connect physical sensors, cloud backends and AI agents, <span class="text-[#065CB8]">from silicon to cloud.</span>
+              </p>
+              <div>
+                <a href="#/about" class="circle-arrow-link link-blue-mist">
+                  <span>About me</span>
+                  <span class="circle-arrow-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <!-- Carousel Interactive Stage -->
-        <div id="transition-carousel-container" class="relative w-full h-[480px] sm:h-[560px] md:h-[620px] overflow-hidden select-none cursor-grab active:cursor-grabbing">
-          <!-- 60 FPS High-DPI Canvas -->
-          <canvas id="transition-carousel-canvas" class="w-full h-full block"></canvas>
+      <!-- ================================================================= -->
+      <!-- 03. ARCHITECTURAL FOCUS & SYSTEM BOUNDARIES (--night #171717)     -->
+      <!-- ================================================================= -->
+      <section id="home-focus" class="band-night" data-nav-tone="dark" aria-label="Engineering Focus">
+        <div class="band-inner space-y-16">
+          <div class="editorial-split">
+            <div class="reveal-el">
+              <span class="text-muted-on-dark text-[13px] tracking-[0.04em] uppercase">Focus &amp; Boundaries</span>
+            </div>
+            <div class="reveal-el">
+              <p class="text-[20px] sm:text-[26px] leading-[1.35] tracking-[-0.015em] text-[#FDFDFD] font-normal max-w-2xl">
+                Industrial IoT constraints—memory limits, thermal drift, and packet loss—dictate how I build firmware, full-stack APIs, and applied AI tools.
+              </p>
+            </div>
+          </div>
 
-          <!-- Left Overlay: Dynamic Active Project Info -->
-          <div class="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 pointer-events-none z-10">
-            <div id="tc-label-index" class="text-xs font-mono font-bold text-[#2F5BFF] dark:text-[#4573FF] tracking-wider mb-1">01</div>
-            <h2 id="tc-label-title" class="text-2xl sm:text-3xl md:text-4xl font-serif text-[#111214] dark:text-[#F3F5F9] tracking-tight leading-tight max-w-xs sm:max-w-md drop-shadow-xs">
-              ESP32-S3 AI Smart Glasses
+          <!-- Three Numbered Hairline Rows -->
+          <div class="hairline-list reveal-el">
+            <a href="#/projects" class="hairline-row group hover:opacity-90 transition-opacity">
+              <div class="text-[13px] font-mono text-[#A6A6AA]">01</div>
+              <div class="hairline-row-title text-[#FDFDFD]">Embedded &amp; Industrial IoT</div>
+              <div class="text-[14px] text-[#A6A6AA] leading-relaxed">
+                ESP32-S3 FreeRTOS firmware, I2S digital audio, PSRAM DMA streaming, and resilient MQTT QoS 1 edge telemetry.
+              </div>
+            </a>
+
+            <a href="#/projects" class="hairline-row group hover:opacity-90 transition-opacity">
+              <div class="text-[13px] font-mono text-[#A6A6AA]">02</div>
+              <div class="hairline-row-title text-[#FDFDFD]">Full-Stack Platforms</div>
+              <div class="text-[14px] text-[#A6A6AA] leading-relaxed">
+                Next.js App Router, TypeScript, Node.js, FastAPI, PostgreSQL/MongoDB schemas, RBAC, and live WebSocket dashboards.
+              </div>
+            </a>
+
+            <a href="#/projects" class="hairline-row group hover:opacity-90 transition-opacity">
+              <div class="text-[13px] font-mono text-[#A6A6AA]">03</div>
+              <div class="hairline-row-title text-[#FDFDFD]">Applied AI &amp; MCP</div>
+              <div class="text-[14px] text-[#A6A6AA] leading-relaxed">
+                Custom Model Context Protocol (JSON-RPC 2.0) servers, YOLO computer vision, Scikit-learn anomaly pipelines, and n8n automation.
+              </div>
+            </a>
+          </div>
+
+          <!-- Three Meta Columns -->
+          <div class="editorial-3col pt-4 reveal-el">
+            <div class="border-t border-white/15 pt-5 space-y-2">
+              <div class="text-[12px] uppercase tracking-[0.06em] text-[#A6A6AA]">Education</div>
+              <div class="text-[16px] text-[#FDFDFD]">B.Tech in Industrial IoT</div>
+              <div class="text-[14px] text-[#A6A6AA]">Priyadarshini College of Engineering, Nagpur · Class of 2027</div>
+            </div>
+            <div class="border-t border-white/15 pt-5 space-y-2">
+              <div class="text-[12px] uppercase tracking-[0.06em] text-[#A6A6AA]">Domain</div>
+              <div class="text-[16px] text-[#FDFDFD]">Silicon to Cloud Systems</div>
+              <div class="text-[14px] text-[#A6A6AA]">Embedded hardware, distributed backends, and agentic tool protocols</div>
+            </div>
+            <div class="border-t border-white/15 pt-5 space-y-2">
+              <div class="text-[12px] uppercase tracking-[0.06em] text-[#A6A6AA]">Location</div>
+              <div class="text-[16px] text-[#FDFDFD]">Nagpur, Maharashtra, India</div>
+              <div class="text-[14px] text-[#A6A6AA]">Open to remote engineering roles and relocation</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 04. FLAGSHIP SHOWCASE: SMART GLASSES (--mist #EEEEEE)             -->
+      <!-- ================================================================= -->
+      <section id="flagship-showcase" class="band-mist" data-nav-tone="light" aria-label="Flagship Project: Smart Glasses">
+        <div class="band-inner space-y-12">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-5 reveal-el">
+            <span class="section-label-muted">Flagship System · 7th Sem Final Year Project</span>
+            <span class="text-[13px] font-mono text-[#111111]">29-6-2026 to 30-11-2026</span>
+          </div>
+
+          <!-- Two-line blue display + parallax cutout stage -->
+          <div class="flagship-stage reveal-el">
+            <h2 class="flagship-wordmark select-none" aria-label="Smart Glasses">
+              <span>Smart</span>
+              <span>Glasses</span>
             </h2>
-            <div class="flex items-center gap-2 mt-2 font-mono text-xs text-[#55585F] dark:text-[#9EA5B5]">
-              <span id="tc-label-category">Embedded AI</span>
-              <span>·</span>
-              <span id="tc-label-year">2026</span>
-            </div>
-          </div>
 
-          <!-- Top-Right Floating Project Index Selector -->
-          <div class="absolute top-6 right-6 hidden md:flex flex-col gap-1.5 z-10 bg-white/85 dark:bg-[#151821]/85 backdrop-blur-md p-2 rounded-[16px] border border-[#E3E5EA] dark:border-[#232838] shadow-sm max-w-[250px]">
-            <div class="text-[10px] font-mono uppercase tracking-wider text-[#9A9DA5] px-2 py-0.5">Quick Traversal</div>
-            <button class="tc-index-item active text-left px-2 py-1.5 rounded-[8px] text-xs font-sans transition-all flex items-center justify-between text-[#111214] dark:text-[#F3F5F9]" data-index="0">
-              <div class="flex items-center gap-2 truncate">
-                <img src="assets/images/carousel/tc_01_smart_glasses.jpg" class="w-5 h-5 rounded-md object-cover border border-[#E3E5EA] dark:border-[#232838]" alt="Smart Glasses">
-                <span class="truncate">01 Smart Glasses</span>
-              </div>
-              <span class="text-[10px] font-mono text-[#2F5BFF] ml-1.5">IoT</span>
-            </button>
-            <button class="tc-index-item text-left px-2 py-1.5 rounded-[8px] text-xs font-sans transition-all flex items-center justify-between text-[#55585F] dark:text-[#9EA5B5]" data-index="1">
-              <div class="flex items-center gap-2 truncate">
-                <img src="assets/images/carousel/tc_02_agentic_mcp.jpg" class="w-5 h-5 rounded-md object-cover border border-[#E3E5EA] dark:border-[#232838]" alt="MCP Server">
-                <span class="truncate">02 Custom MCP Server</span>
-              </div>
-              <span class="text-[10px] font-mono text-[#9A9DA5] ml-1.5">AI</span>
-            </button>
-            <button class="tc-index-item text-left px-2 py-1.5 rounded-[8px] text-xs font-sans transition-all flex items-center justify-between text-[#55585F] dark:text-[#9EA5B5]" data-index="2">
-              <div class="flex items-center gap-2 truncate">
-                <img src="assets/images/carousel/tc_03_iiot_telemetry.jpg" class="w-5 h-5 rounded-md object-cover border border-[#E3E5EA] dark:border-[#232838]" alt="IIoT Telemetry">
-                <span class="truncate">03 IIoT Telemetry</span>
-              </div>
-              <span class="text-[10px] font-mono text-[#9A9DA5] ml-1.5">IIoT</span>
-            </button>
-            <button class="tc-index-item text-left px-2 py-1.5 rounded-[8px] text-xs font-sans transition-all flex items-center justify-between text-[#55585F] dark:text-[#9EA5B5]" data-index="3">
-              <div class="flex items-center gap-2 truncate">
-                <img src="assets/images/carousel/tc_04_fullstack_saas.jpg" class="w-5 h-5 rounded-md object-cover border border-[#E3E5EA] dark:border-[#232838]" alt="Multimodal Edge">
-                <span class="truncate">04 Multimodal Edge</span>
-              </div>
-              <span class="text-[10px] font-mono text-[#9A9DA5] ml-1.5">Web</span>
-            </button>
-            <button class="tc-index-item text-left px-2 py-1.5 rounded-[8px] text-xs font-sans transition-all flex items-center justify-between text-[#55585F] dark:text-[#9EA5B5]" data-index="4">
-              <div class="flex items-center gap-2 truncate">
-                <img src="assets/images/carousel/tc_05_anomaly_detection.jpg" class="w-5 h-5 rounded-md object-cover border border-[#E3E5EA] dark:border-[#232838]" alt="Anomaly Engine">
-                <span class="truncate">05 Anomaly Engine</span>
-              </div>
-              <span class="text-[10px] font-mono text-[#9A9DA5] ml-1.5">ML</span>
-            </button>
-          </div>
-
-          <!-- Bottom Micro-Interaction Hint -->
-          <div class="absolute bottom-3 right-6 hidden sm:flex items-center gap-2 font-mono text-[10px] text-[#9A9DA5] dark:text-[#656C7D] pointer-events-none">
-            <span>Drag · Wheel scroll · Click active card to open</span>
-            <span class="text-[#2F5BFF]">↗</span>
-          </div>
-        </div>
-
-      </div>
-      
-      <!-- Hero Section (Split Editorial & Interactive Motion Graphics Core) -->
-      <div class="pt-4 sm:pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <!-- Left Editorial Column (7 cols on lg) -->
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4F5F7] border border-[#E3E5EA] text-xs font-semibold text-[#55585F] mb-6">
-            <span class="w-2 h-2 rounded-full bg-[#2F5BFF] animate-pulse"></span>
-            <span>Full-Stack Developer · AI Systems · Industrial IoT Engineer</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-serif text-[#111214] leading-[1.05] tracking-tight mb-6 kinetic-hero-title">
-            Engineering at the Intersection of Physical Systems, Scalable Web Platforms, and Applied AI.
-          </h1>
-
-          <p class="font-serif text-xl sm:text-2xl text-[#55585F] leading-relaxed mb-8 kinetic-hero-lead">
-            I design and construct end-to-end systems that bridge the physical world to cloud intelligence—ranging from ESP32 edge telemetry and computer vision pipelines to responsive Next.js applications and autonomous Model Context Protocol (MCP) workflows.
-          </p>
-
-          <!-- CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-3 kinetic-hero-cta">
-            <a href="#/about" class="btn-accent">
-              <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-              <span>Interactive Lanyard Hero ↗</span>
-            </a>
-            <a href="#/projects" class="btn-primary">
-              Explore Technical Systems →
-            </a>
-            <a href="#/contact" class="btn-ghost">
-              Get in Touch
-            </a>
-            <button onclick="window.runTerminalCommand('stack')" class="btn-ghost text-xs !py-3 !px-4 hidden sm:inline-flex">
-              <span class="text-[#2F5BFF] font-mono">$</span>
-              <span class="font-mono">deepak --stack</span>
-            </button>
-            <button onclick="window.runTerminalCommand('gstack')" class="btn-ghost text-xs !py-3 !px-4 hidden sm:inline-flex">
-              <span class="text-[#2F5BFF] font-mono">$</span>
-              <span class="font-mono">deepak --gstack</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Motion Graphics Column: Silicon-to-Cloud Telemetry Core (5 cols on lg) -->
-        <div class="lg:col-span-5">
-          <div id="telemetry-widget" class="surface-panel rounded-[20px] overflow-hidden border border-[#E3E5EA] shadow-sm relative group">
-            
-            <!-- Widget Header Bar -->
-            <div class="bg-[#E9EBF0] px-4 py-2.5 flex items-center justify-between border-b border-[#E3E5EA] text-[11px] font-mono">
-              <div class="flex items-center gap-2 text-[#111214]">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#2F5BFF] animate-pulse"></span>
-                <span class="font-bold tracking-wider">SILICON-TO-CLOUD // CORE</span>
-              </div>
-              <div class="flex items-center gap-2 text-[#55585F] text-[10px]">
-                <span id="telemetry-hud-clk">240.0 MHz</span>
-                <span>·</span>
-                <span id="telemetry-hud-lat" class="text-[#2F5BFF] font-semibold">14ms</span>
-              </div>
-            </div>
-
-            <!-- Canvas Stage -->
-            <div class="relative w-full h-[340px] sm:h-[380px] bg-[#F4F5F7] overflow-hidden select-none">
-              <canvas id="telemetry-canvas" class="w-full h-full block cursor-crosshair"></canvas>
-              
-              <!-- Subtle HUD Overlay Badges -->
-              <div class="absolute top-3 left-3 pointer-events-none">
-                <span class="text-[9px] font-mono uppercase px-2 py-0.5 rounded bg-white/80 dark:bg-black/60 border border-[#E3E5EA] text-[#55585F] backdrop-blur-xs">
-                  ESP32-S3 // DUAL-CORE
-                </span>
-              </div>
-              <div class="absolute top-3 right-3 pointer-events-none text-right">
-                <span class="text-[9px] font-mono uppercase px-2 py-0.5 rounded bg-white/80 dark:bg-black/60 border border-[#E3E5EA] text-[#2F5BFF] font-semibold backdrop-blur-xs">
-                  MCP AGENT // HOST
-                </span>
-              </div>
-            </div>
-
-            <!-- Interactive Trigger Controls -->
-            <div class="bg-[#E9EBF0] px-3 py-2 flex items-center justify-between border-t border-[#E3E5EA] text-[11px] font-sans">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button id="btn-pulse-sensor" class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2330] border border-[#E3E5EA] text-[#111214] hover:border-[#2F5BFF] transition-all text-[10px] font-semibold flex items-center gap-1 shadow-2xs active:scale-95">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#E8244C]"></span>
-                  <span>Sensor Pulse</span>
-                </button>
-                <button id="btn-invoke-mcp" class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2330] border border-[#E3E5EA] text-[#111214] hover:border-[#2F5BFF] transition-all text-[10px] font-semibold flex items-center gap-1 shadow-2xs active:scale-95">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#2F8DF5]"></span>
-                  <span>Invoke Tool</span>
-                </button>
-                <button id="btn-stream-frame" class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2330] border border-[#E3E5EA] text-[#111214] hover:border-[#2F5BFF] transition-all text-[10px] font-semibold flex items-center gap-1 shadow-2xs active:scale-95">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#2F5BFF]"></span>
-                  <span>DMA Stream</span>
+            <div id="flagship-parallax-float" class="flagship-parallax-float">
+              <div class="flagship-cutout-placeholder space-y-4">
+                <svg class="mx-auto text-[#065CB8]" width="64" height="36" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="9" width="22" height="16" rx="4" />
+                  <rect x="39" y="9" width="22" height="16" rx="4" />
+                  <path d="M25 15h14" />
+                  <circle cx="52" cy="14" r="2" fill="currentColor" />
+                </svg>
+                <div class="text-[12px] font-mono uppercase tracking-[0.06em] text-[#065CB8]">
+                  Prototype cutout pending — ESP32-S3 Smart Glasses
+                </div>
+                <div class="text-[13px] text-[#595959]">
+                  Wearable OV2640 vision + I2S audio capture streaming via PSRAM DMA to FastAPI multimodal inference.
+                </div>
+                <button type="button" onclick="window.openProjectModal('smart-glasses')" class="btn-primary !text-[13px] !py-2.5 !px-5">
+                  Inspect Case Study →
                 </button>
               </div>
-              <span id="telemetry-live-rate" class="font-mono text-[10px] text-[#9A9DA5] hidden sm:inline">
-                8.4 KB/s
-              </span>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Interactive Hero Terminal Simulator -->
-      <div class="surface-panel rounded-[20px] overflow-hidden max-w-4xl border border-[#E3E5EA]">
-        <!-- Terminal Titlebar -->
-        <div class="bg-[#E9EBF0] dark:bg-[#1A1F2C] px-5 py-3 flex items-center justify-between border-b border-[#E3E5EA] dark:border-[#232838]">
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-[#CBD5E1] inline-block"></span>
-            <span class="w-3 h-3 rounded-full bg-[#CBD5E1] inline-block"></span>
-            <span class="w-3 h-3 rounded-full bg-[#CBD5E1] inline-block"></span>
-            <span class="text-xs font-mono text-[#55585F] dark:text-[#9EA5B5] ml-2 font-medium">deepak@workstation:~ (bash)</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] font-sans text-[#55585F] dark:text-[#9EA5B5]">
-            <span>Type <code class="px-1.5 py-0.5 rounded bg-white dark:bg-[#1E2330] text-[#2F5BFF] font-mono border border-[#E3E5EA] dark:border-[#232838]">help</code> for commands</span>
-          </div>
-        </div>
-
-        <!-- Terminal Quick Action Bar (Integrated Agent Repositories) -->
-        <div class="bg-[#F4F5F7] dark:bg-[#151821] px-5 py-2 border-b border-[#E3E5EA] dark:border-[#232838] flex flex-wrap items-center gap-2 text-xs">
-          <span class="text-[10px] font-mono text-[#9A9DA5] uppercase">Integrated Agent Ecosystem:</span>
-          <button onclick="window.runTerminalCommand('gstack')" class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2330] border border-[#E3E5EA] dark:border-[#232838] hover:border-[#2F5BFF] text-[#111214] dark:text-[#F3F5F9] font-mono text-[11px] shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer">
-            $ gstack
-          </button>
-          <button onclick="window.runTerminalCommand('mem')" class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2330] border border-[#E3E5EA] dark:border-[#232838] hover:border-[#2F5BFF] text-[#111214] dark:text-[#F3F5F9] font-mono text-[11px] shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer">
-            $ claude-mem
-          </button>
-          <button onclick="window.runTerminalCommand('cops')" class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2330] border border-[#E3E5EA] dark:border-[#232838] hover:border-[#2F5BFF] text-[#111214] dark:text-[#F3F5F9] font-mono text-[11px] shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer">
-            $ career-ops
-          </button>
-          <button onclick="window.runTerminalCommand('caveman')" class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2330] border border-[#E3E5EA] dark:border-[#232838] hover:border-[#2F5BFF] text-[#111214] dark:text-[#F3F5F9] font-mono text-[11px] shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer">
-            $ caveman
-          </button>
-        </div>
-
-        <!-- Terminal Output Body -->
-        <div class="p-5 font-mono text-xs text-[#111214] min-h-[160px] max-h-[260px] overflow-y-auto space-y-2 bg-[#F4F5F7] dark:bg-[#0D0F14]">
-          <div class="text-[#55585F] dark:text-[#9EA5B5]">
-            Deepak Sharma Systems Terminal v2.5 [Nagpur, IN]<br>
-            Type <span class="text-[#2F5BFF] font-semibold cursor-pointer underline" onclick="window.runTerminalCommand('stack')">stack</span>, <span class="text-[#2F5BFF] font-semibold cursor-pointer underline" onclick="window.runTerminalCommand('gstack')">gstack</span>, <span class="text-[#2F5BFF] font-semibold cursor-pointer underline" onclick="window.runTerminalCommand('mem')">mem</span>, <span class="text-[#2F5BFF] font-semibold cursor-pointer underline" onclick="window.runTerminalCommand('cops')">cops</span>, or <span class="text-[#2F5BFF] font-semibold cursor-pointer underline" onclick="window.runTerminalCommand('about')">about</span>.
-          </div>
-          <div id="terminal-output" class="space-y-1.5"></div>
-          
-          <!-- Terminal Prompt Input -->
-          <div class="flex items-center gap-2 pt-2 border-t border-[#E3E5EA] dark:border-[#232838]">
-            <span class="text-[#2F5BFF] font-bold">$</span>
-            <input id="terminal-input" type="text" placeholder="Type command here..." class="bg-transparent border-none text-[#111214] dark:text-[#F3F5F9] focus:outline-none w-full text-xs font-mono placeholder-[#9A9DA5]" autocomplete="off" spellcheck="false">
-          </div>
-        </div>
-      </div>
-
-      <!-- Core Technical Pillars (3-Column Architecture Matrix) -->
-      <div>
-        <div class="text-xs font-sans font-semibold uppercase tracking-widest text-[#9A9DA5] mb-2">Core Engineering Domains</div>
-        <h2 class="text-3xl sm:text-4xl font-serif text-[#111214] mb-8">
-          Architectural Focus & System Boundaries
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
-          <!-- Pillar 1: Full-Stack -->
-          <div class="surface-panel rounded-[20px] p-8 hover-card flex flex-col justify-between">
-            <div>
-              <div class="text-[#2F5BFF] font-sans text-xs font-semibold uppercase tracking-wider mb-2">01. WEB PLATFORMS</div>
-              <h3 class="text-xl font-serif text-[#111214] mb-3">Full-Stack Web Systems</h3>
-              <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-                Developing server-rendered web applications and clean RESTful APIs. Focused on component isolation, sub-second data synchronization, and normalized database design.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="skill-pill skill-pill-ai">Next.js</span>
-              <span class="skill-pill skill-pill-ai">React</span>
-              <span class="skill-pill skill-pill-ai">TypeScript</span>
-              <span class="skill-pill skill-pill-neutral">Node.js</span>
-              <span class="skill-pill skill-pill-neutral">FastAPI</span>
             </div>
           </div>
 
-          <!-- Pillar 2: Applied AI -->
-          <div class="surface-panel rounded-[20px] p-8 hover-card flex flex-col justify-between">
-            <div>
-              <div class="text-[#2F8DF5] font-sans text-xs font-semibold uppercase tracking-wider mb-2">02. INTELLIGENT SYSTEMS</div>
-              <h3 class="text-xl font-serif text-[#111214] mb-3">Applied AI & Agentic Tooling</h3>
-              <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-                Designing custom Model Context Protocol (MCP) servers, RAG retrieval pipelines, and computer vision models. Automating complex workflows via n8n and schema-governed tools.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="skill-pill skill-pill-agent">MCP Servers</span>
-              <span class="skill-pill skill-pill-agent">RAG</span>
-              <span class="skill-pill skill-pill-agent">YOLO</span>
-              <span class="skill-pill skill-pill-neutral">Scikit-learn</span>
-              <span class="skill-pill skill-pill-neutral">n8n</span>
-            </div>
-          </div>
-
-          <!-- Pillar 3: Industrial IoT -->
-          <div class="surface-panel rounded-[20px] p-8 hover-card flex flex-col justify-between">
-            <div>
-              <div class="text-[#E8244C] font-sans text-xs font-semibold uppercase tracking-wider mb-2">03. EMBEDDED HARDWARE</div>
-              <h3 class="text-xl font-serif text-[#111214] mb-3">Industrial IoT & Edge Telemetry</h3>
-              <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-                Developing C++ firmware on ESP32-S3 microcontrollers. Capturing sensor telemetry via I2C/SPI and publishing reliably via MQTT with FreeRTOS multi-core task scheduling.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
+          <div class="editorial-split pt-4 border-t border-black/10 reveal-el">
+            <div class="flex flex-wrap gap-2">
               <span class="skill-pill skill-pill-iot">ESP32-S3</span>
-              <span class="skill-pill skill-pill-iot">C++</span>
               <span class="skill-pill skill-pill-iot">FreeRTOS</span>
-              <span class="skill-pill skill-pill-neutral">MQTT</span>
-              <span class="skill-pill skill-pill-neutral">I2C / SPI</span>
+              <span class="skill-pill skill-pill-neutral">I2S Audio</span>
+              <span class="skill-pill skill-pill-neutral">PSRAM DMA</span>
+              <span class="skill-pill skill-pill-ai">FastAPI</span>
             </div>
+            <p class="text-[15px] text-[#595959] leading-relaxed">
+              Dual-core wearable hardware prototype built for the 7th Semester Final Year Project (29-6-2026 to 30-11-2026), pairing tight SRAM allocation budgets with cloud vision and speech inference.
+            </p>
           </div>
-
         </div>
-      </div>
+      </section>
 
-      <!-- Top 3 Featured Systems Showcase -->
-      <div>
-        <div class="flex items-center justify-between mb-8">
-          <div>
-            <div class="text-xs font-sans font-semibold uppercase tracking-widest text-[#9A9DA5] mb-1">Featured Systems</div>
-            <h2 class="text-3xl sm:text-4xl font-serif text-[#111214]">
-              Flagship Engineering Projects
-            </h2>
-          </div>
-          <a href="#/projects" class="text-sm font-sans font-semibold text-[#2F5BFF] hover:underline flex items-center gap-1">
-            <span>View All 5 Case Studies</span> <span>→</span>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
-          <!-- Card 1: ESP32-S3 Smart Glasses -->
-          <div class="surface-panel rounded-[20px] p-8 hover-card flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="skill-pill skill-pill-iot text-[10px]">
-                  Embedded Systems · Edge AI
-                </span>
-                <span class="text-[11px] font-sans font-semibold text-[#9A9DA5]">7TH SEM FINAL YR · JUN–NOV 2026</span>
-              </div>
-              <h3 class="text-2xl font-serif text-[#111214] mb-2 leading-tight">
-                ESP32-S3 AI Smart Glasses Prototype
+      <!-- ================================================================= -->
+      <!-- 05. EDITORIAL DEEP-DIVES (--night #171717)                        -->
+      <!-- ================================================================= -->
+      <section id="home-deep-dive" class="band-night" data-nav-tone="dark" aria-label="Systems Deep Dive">
+        <div class="band-inner space-y-20">
+          <!-- Deep Dive 01: Custom MCP Server -->
+          <div class="editorial-3col border-t border-white/15 pt-10 reveal-el">
+            <div class="space-y-2">
+              <div class="text-[12px] font-mono text-[#A6A6AA]">01 / AGENTIC AI</div>
+              <h3 class="text-[28px] sm:text-[32px] font-normal tracking-[-0.02em] text-[#FDFDFD] leading-tight">
+                Custom MCP Server
               </h3>
-              <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-                7th Semester Final Year Project (29-6-2026 to 30-11-2026). Wearable edge prototype integrating camera capture, I2S digital audio recording, and low-latency cloud multimodal AI inference on an ESP32-S3 dual-core microcontroller.
-              </p>
             </div>
-            <div>
-              <div class="text-xs font-sans text-[#55585F] mb-6 pb-4 border-b border-[#E3E5EA] space-y-1">
-                <div>⚡ FreeRTOS Core 0/1 Task Segregation</div>
-                <div>💾 8MB Octal PSRAM DMA Buffer Allocation</div>
+            <p class="text-[15px] text-[#A6A6AA] leading-relaxed">
+              Standardized JSON-RPC 2.0 tool-calling server conforming to the Model Context Protocol (MCP), bridging language models safely to localized developer tools, persistent memory streams, and automated n8n workflows.
+            </p>
+            <div class="space-y-4">
+              <div class="text-[13px] font-mono text-[#FDFDFD]">
+                Python · FastMCP · Pydantic · JSON-RPC 2.0 · n8n
               </div>
-              <button onclick="window.openProjectModal('smart-glasses')" class="btn-ghost w-full !text-xs !py-2.5">
-                Read Technical Case Study →
+              <button type="button" onclick="window.openProjectModal('agentic-mcp')" class="circle-arrow-link text-[#6DB3FF] hover:text-[#FDFDFD] transition-colors">
+                <span>Inspect MCP Architecture</span>
+                <span class="circle-arrow-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" />
+                  </svg>
+                </span>
               </button>
             </div>
           </div>
 
-          <!-- Card 2: Custom MCP Server -->
-          <div class="surface-panel rounded-[20px] p-8 hover-card flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="skill-pill skill-pill-agent text-[10px]">
-                  Agentic AI · Model Context Protocol
-                </span>
-                <span class="text-[11px] font-sans font-semibold text-[#9A9DA5]">WORKING SYSTEM</span>
-              </div>
-              <h3 class="text-2xl font-serif text-[#111214] mb-2 leading-tight">
-                Agentic AI & Custom MCP Server
+          <!-- Deep Dive 02: Industrial IoT Telemetry -->
+          <div class="editorial-3col border-t border-white/15 pt-10 reveal-el">
+            <div class="space-y-2">
+              <div class="text-[12px] font-mono text-[#A6A6AA]">02 / EDGE TELEMETRY</div>
+              <h3 class="text-[28px] sm:text-[32px] font-normal tracking-[-0.02em] text-[#FDFDFD] leading-tight">
+                Industrial IoT Telemetry
               </h3>
-              <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-                Standardized tool-calling infrastructure conforming to the Model Context Protocol (MCP), connecting LLMs to localized developer tools and automated n8n workflows.
-              </p>
             </div>
-            <div>
-              <div class="text-xs font-sans text-[#55585F] mb-6 pb-4 border-b border-[#E3E5EA] space-y-1">
-                <div>🔌 JSON-RPC 2.0 stdio Transport Protocol</div>
-                <div>🛡️ Defensive Schema Validation & Self-Correction</div>
+            <p class="text-[15px] text-[#A6A6AA] leading-relaxed">
+              Distributed sensor acquisition pipeline using ESP32 nodes with edge noise filtering, resilient MQTT QoS 1 buffering, MongoDB ingestion, and real-time WebSocket dashboards paired with Scikit-learn anomaly detection.
+            </p>
+            <div class="space-y-4">
+              <div class="text-[13px] font-mono text-[#FDFDFD]">
+                ESP32 · MQTT QoS 1 · Node.js · WebSockets · MongoDB
               </div>
-              <button onclick="window.openProjectModal('agentic-mcp')" class="btn-ghost w-full !text-xs !py-2.5">
-                Read Technical Case Study →
+              <button type="button" onclick="window.openProjectModal('iiot-telemetry')" class="circle-arrow-link text-[#6DB3FF] hover:text-[#FDFDFD] transition-colors">
+                <span>Inspect Telemetry Pipeline</span>
+                <span class="circle-arrow-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" />
+                  </svg>
+                </span>
               </button>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Card 3: IIoT Telemetry Platform -->
-          <div class="surface-panel rounded-[20px] p-8 hover-card flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="skill-pill skill-pill-ai text-[10px]">
-                  Industrial IoT · Real-Time Telemetry
-                </span>
-                <span class="text-[11px] font-sans font-semibold text-[#9A9DA5]">HARDWARE SETUP</span>
-              </div>
-              <h3 class="text-2xl font-serif text-[#111214] mb-2 leading-tight">
-                Industrial IoT Telemetry Platform
-              </h3>
-              <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-                Distributed telemetry pipeline capturing physical sensor metrics with edge filtering, resilient MQTT communication, and a live WebSocket dashboard.
-              </p>
+      <!-- ================================================================= -->
+      <!-- 06. SELECTED WORK BAND (--blue #0972DD)                           -->
+      <!-- ================================================================= -->
+      <section id="home-selected-work" class="band-blue" data-nav-tone="blue" aria-label="Selected Work">
+        <div class="band-inner">
+          <div class="editorial-split">
+            <div class="reveal-el">
+              <span class="text-[13px] tracking-[0.04em] uppercase text-[#FDFDFD]">1.0 Selected Work</span>
             </div>
-            <div>
-              <div class="text-xs font-sans text-[#55585F] mb-6 pb-4 border-b border-[#E3E5EA] space-y-1">
-                <div>📡 Non-blocking Exponential Backoff Reconnection</div>
-                <div>📊 Sub-second WebSocket Live Operations Dashboard</div>
+            <div class="space-y-8 reveal-el">
+              <p class="statement-lead text-[#FDFDFD]">
+                Six documented engineering systems—spanning wearable ESP32-S3 hardware, agentic MCP protocols, industrial MQTT telemetry, SaaS web architecture, ML anomaly detection, and RapidXAI 2025 technical ghostwriting.
+              </p>
+              <div>
+                <a href="#/projects" class="circle-arrow-link text-[#FDFDFD]">
+                  <span>View all 6 projects</span>
+                  <span class="circle-arrow-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" />
+                    </svg>
+                  </span>
+                </a>
               </div>
-              <button onclick="window.openProjectModal('iiot-telemetry')" class="btn-ghost w-full !text-xs !py-2.5">
-                Read Technical Case Study →
-              </button>
             </div>
           </div>
-
         </div>
-      </div>
+      </section>
 
-      <!-- Experience Snapshot Banner -->
-      <div class="surface-panel rounded-[20px] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-          <div class="text-xs font-sans font-semibold uppercase tracking-wider text-[#2F5BFF] mb-1">PROFESSIONAL TRACK RECORD · 2025</div>
-          <h3 class="text-2xl font-serif text-[#111214] mb-2">
-            Technical Ghostwriting &amp; Account Management at RapidXAI
-          </h3>
-          <p class="text-sm font-sans text-[#55585F] max-w-2xl leading-relaxed">
-            In 2025, beyond firmware and web engineering, I led technical ghostwriting, AI research communication, and client account deliverables at RapidXAI—translating emerging LLM architectures and agentic workflows for engineering leaders.
-          </p>
+      <!-- ================================================================= -->
+      <!-- 07. NEXT STEPS: EXPERIENCE & CONTACT (--mist #EEEEEE)             -->
+      <!-- ================================================================= -->
+      <section id="home-next-steps" class="band-mist" data-nav-tone="light" aria-label="Experience and Contact">
+        <div class="band-inner">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+            <!-- 2.0 Experience -->
+            <div class="border-t border-black/15 pt-8 space-y-5 reveal-el">
+              <div class="text-[13px] uppercase tracking-[0.04em] text-[#595959]">2.0 Experience</div>
+              <h3 class="text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#111111] leading-tight">
+                Roles, RapidXAI (2025) &amp; Engineering Timeline
+              </h3>
+              <p class="text-[15px] text-[#595959] leading-relaxed">
+                Technical Ghostwriting &amp; Account Management at RapidXAI (2025), freelance full-stack &amp; micro-IoT engagements (2023–Present), and B.Tech Industrial IoT progression through 2027.
+              </p>
+              <div>
+                <a href="#/experience" class="circle-arrow-link link-blue-mist">
+                  <span>View experience timeline</span>
+                  <span class="circle-arrow-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 3.0 Get in Touch -->
+            <div class="border-t border-black/15 pt-8 space-y-5 reveal-el">
+              <div class="text-[13px] uppercase tracking-[0.04em] text-[#595959]">3.0 Get in Touch</div>
+              <h3 class="text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#111111] leading-tight">
+                Open to Engineering Roles &amp; Collaborations
+              </h3>
+              <p class="text-[15px] text-[#595959] leading-relaxed">
+                Available for software engineering, applied AI, and Industrial IoT opportunities. Reach out directly at ds269202@gmail.com or submit an inquiry via the contact view.
+              </p>
+              <div>
+                <a href="#/contact" class="circle-arrow-link link-blue-mist">
+                  <span>Open contact &amp; links</span>
+                  <span class="circle-arrow-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-        <a href="#/experience" class="btn-primary flex-shrink-0 text-xs !py-2.5 !px-5">
-          View Experience Timeline →
-        </a>
-      </div>
-
+      </section>
     </section>
 
+    <div id="inner-views-wrap" class="max-w-7xl w-full mx-auto px-4 sm:px-6" data-nav-tone="light">
     <!-- ------------------------------------------------------------------- -->
     <!-- VIEW 2: ABOUT ME PAGE                                               -->
     <!-- ------------------------------------------------------------------- -->
-    <section id="view-about" class="hidden space-y-16">
-      
+    <section id="view-about" class="hidden pt-28 pb-20 space-y-20">
+
       <!-- =================================================================== -->
-      <!-- FIRST SLIDE: CANONICAL PHYSICS LANYARD BADGE & HERO DISPLAY         -->
+      <!-- CANONICAL PHYSICS LANYARD BADGE & HERO DISPLAY                      -->
       <!-- =================================================================== -->
-      <div id="lanyard-stage" class="gallery-stage rounded-[20px] border border-[#E3E5EA] min-h-[660px] sm:min-h-[720px] flex flex-col justify-between relative overflow-hidden select-none bg-white">
-        
-        <!-- Interactive Micro-Badge Pill Tag -->
-        <div class="absolute top-4 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#F4F5F7] border border-[#E3E5EA] text-[11px] font-sans text-[#55585F] font-semibold tracking-wide flex items-center gap-2 shadow-sm pointer-events-none z-30">
-          <span class="w-2 h-2 rounded-full bg-[#2F5BFF] animate-pulse"></span>
-          <span>Physics-Driven Lanyard Hero · Drag, swing & throw badge</span>
+      <div id="lanyard-stage" class="gallery-stage rounded-[12px] border border-black/10 min-h-[660px] sm:min-h-[720px] flex flex-col justify-between relative overflow-hidden select-none bg-[#EEEEEE]">
+
+        <!-- Interactive Label -->
+        <div class="absolute top-4 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#FDFDFD] border border-black/10 text-[11px] text-[#595959] font-medium tracking-[0.03em] flex items-center gap-2 pointer-events-none z-30">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0972DD]"></span>
+          <span>Physics Lanyard · Drag, swing &amp; throw badge</span>
         </div>
 
-        <!-- Top Header: Bio Statement & Academic Status (Exact Match) -->
-        <div class="w-full px-6 sm:px-12 pt-12 sm:pt-14 flex items-start justify-between z-20 text-[14px] sm:text-[15px] text-[#111214] leading-relaxed">
-          <!-- Top-Left Editorial Bio -->
+        <!-- Top Header: Bio Statement & Academic Status -->
+        <div class="w-full px-6 sm:px-12 pt-14 sm:pt-16 flex items-start justify-between gap-6 z-20 text-[14px] sm:text-[15px] text-[#111111] leading-relaxed">
           <div class="max-w-[320px]">
-            <p class="m-0 font-serif text-lg leading-relaxed">
-              I design products and the stories behind them.
-              <a href="#about-narrative" class="text-[#9A9DA5] hover:text-[#111214] transition-colors ml-0.5 underline decoration-[#CBD5E1] underline-offset-2">[more]</a>
+            <p class="m-0 text-[16px] sm:text-[18px] leading-relaxed font-normal">
+              I design physical systems and the stories behind them.
+              <a href="#about-narrative" class="link-blue-mist hover:underline ml-1 text-[13px] font-mono">[more]</a>
             </p>
           </div>
 
-          <!-- Top-Right Academic Location Status -->
           <div class="text-right max-w-[340px]">
-            <p class="m-0 font-serif text-lg text-[#111214] leading-relaxed">
-              Currently pursuing a B.Tech in Industrial Internet of Things (IIoT) at PCE.
+            <p class="m-0 text-[16px] sm:text-[18px] text-[#111111] leading-relaxed font-normal">
+              B.Tech in Industrial Internet of Things (IIoT) at PCE Nagpur.
             </p>
           </div>
         </div>
 
         <!-- Center 3D Physics Lanyard Badge Stage -->
         <div id="lanyard-viewport" class="absolute inset-0 overflow-hidden pointer-events-none z-10" style="perspective: 1200px;">
-          
+
           <!-- SVG Lanyard Webbing Cord Layer -->
-          <svg id="lanyard-svg" class="absolute inset-0 w-full h-full overflow-visible pointer-events-none" style="filter: drop-shadow(18px 20px 8px rgba(0,0,0,0.09));">
+          <svg id="lanyard-svg" aria-hidden="true" class="absolute inset-0 w-full h-full overflow-visible pointer-events-none">
             <defs>
-              <!-- Woven Black Strap Gradient -->
               <linearGradient id="strapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#191A1C" />
                 <stop offset="25%" stop-color="#27282B" />
@@ -635,90 +473,71 @@
               </linearGradient>
             </defs>
 
-            <!-- Left and Right Hanging Ribbon Straps -->
             <path id="strap-path-left" fill="none" stroke="url(#strapGrad)" stroke-width="16" stroke-linecap="round" />
             <path id="strap-path-right" fill="none" stroke="url(#strapGrad)" stroke-width="16" stroke-linecap="round" />
           </svg>
 
-          <!-- The 3D Interactive Badge Container -->
-          <div id="badge-root" class="absolute pointer-events-auto badge-interactive"
+          <!-- The 3D Interactive Badge Container (Preserve geometry for lanyard-badge.js) -->
+          <div id="badge-root" tabindex="0" role="application" aria-label="Interactive engineering ID card. Drag with pointer or use Left and Right arrow keys to swing; press Enter or Space to reset." class="absolute pointer-events-auto badge-interactive"
                style="width: 290px; height: 446px; top: 0; left: 0; transform-origin: 50% 33.5px; will-change: transform; transform-style: preserve-3d;">
-            
-            <!-- Dynamic Wall Drop Shadow Layer -->
-            <div id="badge-wall-shadow" class="absolute -inset-2.5 rounded-[24px] pointer-events-none -z-10"
-                 style="background: radial-gradient(ellipse at 50% 50%, rgba(15, 20, 35, 0.22) 0%, rgba(15, 20, 35, 0.12) 65%, transparent 88%); filter: blur(18px); transform: translate3d(14px, 20px, -30px); transition: opacity 0.2s;"></div>
 
-            <!-- Transparent Acrylic PVC Badge Holder: 20px radius, 1px line border, raised shadow -->
+            <div id="badge-wall-shadow" class="absolute -inset-2.5 rounded-[24px] pointer-events-none -z-10"
+                 style="background: radial-gradient(ellipse at 50% 50%, rgba(17, 17, 17, 0.14) 0%, rgba(17, 17, 17, 0.06) 65%, transparent 88%); filter: blur(14px); transform: translate3d(10px, 14px, -30px); transition: opacity 0.2s;"></div>
+
+            <!-- Transparent Acrylic PVC Badge Holder -->
             <div class="badge-acrylic-sleeve w-full h-full p-2.5 flex flex-col justify-between overflow-hidden relative">
-              
-              <!-- Header Punch Section with 3 Holes (Exact 1:1 Reference Geometry) -->
+
+              <!-- Header Punch Section with 3 Holes -->
               <div class="w-full h-[47px] flex items-center justify-between px-[25px] mb-1.5 relative">
-                <!-- Left Circular Eyelet (26px) -->
                 <div class="eyelet-hole w-[26px] h-[26px] rounded-full"></div>
-                
-                <!-- Center Oblong Slot (80px x 15px where hook prong terminates) -->
-                <div class="eyelet-hole w-[80px] h-[15px] rounded-full relative flex items-center justify-center">
-                </div>
-                
-                <!-- Right Circular Eyelet (26px) -->
+                <div class="eyelet-hole w-[80px] h-[15px] rounded-full relative flex items-center justify-center"></div>
                 <div class="eyelet-hole w-[26px] h-[26px] rounded-full"></div>
               </div>
 
-              <!-- The White Insert Card (Inner panel is Mist with 14px radius) -->
-              <div class="bg-white w-full flex-1 rounded-[14px] p-5 flex flex-col justify-between shadow-[0_2px_8px_rgba(20,24,40,0.06)] border border-[#E3E5EA] relative overflow-hidden">
-                
-                <!-- Top Name Block: Serif 56 / 46, first name in Ink, surname in Cobalt indented 18px -->
+              <!-- White Paper Insert Card -->
+              <div class="bg-[#FDFDFD] w-full flex-1 rounded-[12px] p-5 flex flex-col justify-between border border-black/10 relative overflow-hidden">
+
                 <div class="pt-2">
-                  <h1 class="font-serif text-[56px] leading-[46px] tracking-[-0.02em] text-[#111214] font-normal m-0">
+                  <div class="text-[52px] leading-[46px] tracking-[-0.03em] text-[#111111] font-normal m-0">
                     Deepak
-                  </h1>
-                  <h1 class="font-serif text-[56px] leading-[46px] tracking-[-0.02em] text-[#2F5BFF] font-normal m-0 ml-[18px] mt-1">
+                  </div>
+                  <div class="text-[52px] leading-[46px] tracking-[-0.03em] text-[#0972DD] font-normal m-0 ml-[18px] mt-1">
                     Sharma
-                  </h1>
+                  </div>
                 </div>
 
-                <!-- Middle Subtitle / Academic Line -->
-                <div class="mt-auto pt-6 pb-4 font-sans">
-                  <div class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9A9DA5] mb-1">
+                <div class="mt-auto pt-6 pb-4">
+                  <div class="text-[11px] font-medium uppercase tracking-[0.10em] text-[#595959] mb-1">
                     Currently
                   </div>
-                  <div class="text-[12px] font-medium text-[#111214] leading-tight flex items-center gap-1">
+                  <div class="text-[12px] font-medium text-[#111111] leading-tight flex items-center gap-1">
                     <span>B.Tech IIoT Engineering @ PCE</span>
-                    <span class="text-[#2F5BFF] text-[11px]">↗</span>
+                    <span class="text-[#0972DD] text-[11px]">↗</span>
                   </div>
                 </div>
 
-                <!-- Bottom Focus Tags: Sans 600 / 11px, 7px 11px padding -->
-                <div class="pt-2 border-t border-[#E3E5EA] font-sans">
-                  <div class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9A9DA5] mb-2">
-                    Focus & Practice
+                <div class="pt-2 border-t border-black/10">
+                  <div class="text-[11px] font-medium uppercase tracking-[0.10em] text-[#595959] mb-2">
+                    Focus &amp; Practice
                   </div>
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="skill-pill skill-pill-ai">
-                      Full-Stack & AI
-                    </span>
-                    <span class="skill-pill skill-pill-iot">
-                      ESP32-S3 IoT
-                    </span>
-                    <span class="skill-pill skill-pill-agent">
-                      Agentic Systems
-                    </span>
+                    <span class="skill-pill skill-pill-ai">Full-Stack &amp; AI</span>
+                    <span class="skill-pill skill-pill-iot">ESP32-S3 IoT</span>
+                    <span class="skill-pill skill-pill-agent">Agentic MCP</span>
                   </div>
                 </div>
 
               </div>
 
-              <!-- Dynamic Specular Gloss Sheen Reflection -->
               <div id="badge-sheen" class="badge-sheen-layer"></div>
 
             </div>
 
           </div>
 
-          <!-- Foreground SVG Metal Clasp Layer (1:1 Match to Reference Swivel Snap Hook) -->
-          <svg id="clasp-svg" class="absolute inset-0 w-full h-full overflow-visible pointer-events-none z-30">
+          <!-- Foreground SVG Metal Clasp Layer -->
+          <svg id="clasp-svg" aria-hidden="true" class="absolute inset-0 w-full h-full overflow-visible pointer-events-none z-30">
             <defs>
-              <!-- Neutral Brushed Silver / Chrome Gradients -->
               <linearGradient id="chromeTubular" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#8A8D93" />
                 <stop offset="22%" stop-color="#E4E6EA" />
@@ -744,746 +563,728 @@
               </linearGradient>
 
               <linearGradient id="chromeProng" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#7A7D82" />
-                <stop offset="28%" stop-color="#D8DBE0" />
+                <stop offset="0%" stop-color="#707378" />
+                <stop offset="26%" stop-color="#DCE0E4" />
                 <stop offset="52%" stop-color="#FFFFFF" />
                 <stop offset="78%" stop-color="#B8BBC0" />
                 <stop offset="100%" stop-color="#75787D" />
               </linearGradient>
 
               <filter id="hookAmbientShadow" x="-90%" y="-40%" width="280%" height="240%">
-                <feDropShadow dx="18" dy="20" stdDeviation="7" flood-color="#000000" flood-opacity="0.10" />
-                <feDropShadow dx="3" dy="4" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.09" />
+                <feDropShadow dx="12" dy="14" stdDeviation="5" flood-color="#000000" flood-opacity="0.08" />
               </filter>
             </defs>
 
-            <!-- Pivot (0, 0) sits at exact center of the card's oblong slot (y_card_top = -33.5) -->
             <g id="clasp-assembly" filter="url(#hookAmbientShadow)">
-              <!-- 1. Straight Vertical Sewn Strap Tab (18px wide, seamlessly receives V-ribbons) -->
               <rect x="-9" y="-124" width="18" height="34" rx="1.5" fill="url(#strapGrad)" />
-              <!-- Subtle Sewn Horizontal Stitch Seam -->
               <line x1="-8" y1="-114" x2="8" y2="-114" stroke="#121315" stroke-width="1.2" />
               <line x1="-8" y1="-112.8" x2="8" y2="-112.8" stroke="#3E4046" stroke-width="0.6" opacity="0.55" />
-
-              <!-- 2. Chrome U-Stirrup / D-Ring Bail (35px outer width: x=-17.5..+17.5, y=-99..-72) -->
-              <!-- Cupped Swivel Base Shoulder -->
               <path d="M -9.5 -74 L 9.5 -74 L 5.8 -62 L -5.8 -62 Z" fill="url(#chromeVerticalCup)" stroke="#686B70" stroke-width="0.5" />
-              <!-- Swivel Dark Shadow Groove Ring -->
               <rect x="-5.8" y="-65" width="11.6" height="3.8" rx="1.2" fill="#46494E" />
               <line x1="-5.2" y1="-61.8" x2="5.2" y2="-61.8" stroke="#FFFFFF" stroke-width="0.9" opacity="0.85" />
-
-              <!-- U-Bail Outer Body -->
-              <path d="M -11 -99.5
-                       C -14.5 -99.5, -17.5 -97.5, -17.5 -93.5
-                       L -17.5 -84
-                       C -17.5 -76, -12.5 -72.5, -5.5 -72.5
-                       L 5.5 -72.5
-                       C 12.5 -72.5, 17.5 -76, 17.5 -84
-                       L 17.5 -93.5
-                       C 17.5 -97.5, 14.5 -99.5, 11 -99.5"
+              <path d="M -11 -99.5 C -14.5 -99.5, -17.5 -97.5, -17.5 -93.5 L -17.5 -84 C -17.5 -76, -12.5 -72.5, -5.5 -72.5 L 5.5 -72.5 C 12.5 -72.5, 17.5 -76, 17.5 -84 L 17.5 -93.5 C 17.5 -97.5, 14.5 -99.5, 11 -99.5"
                     fill="none" stroke="#6E7176" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M -11 -99.5
-                       C -14.5 -99.5, -17.5 -97.5, -17.5 -93.5
-                       L -17.5 -84
-                       C -17.5 -76, -12.5 -72.5, -5.5 -72.5
-                       L 5.5 -72.5
-                       C 12.5 -72.5, 17.5 -76, 17.5 -84
-                       L 17.5 -93.5
-                       C 17.5 -97.5, 14.5 -99.5, 11 -99.5"
+              <path d="M -11 -99.5 C -14.5 -99.5, -17.5 -97.5, -17.5 -93.5 L -17.5 -84 C -17.5 -76, -12.5 -72.5, -5.5 -72.5 L 5.5 -72.5 C 12.5 -72.5, 17.5 -76, 17.5 -84 L 17.5 -93.5 C 17.5 -97.5, 14.5 -99.5, 11 -99.5"
                     fill="none" stroke="url(#chromeTubular)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Inner Bail Specular Rib -->
               <path d="M -15.4 -94 L -15.4 -84 C -15.4 -77.8, -11.5 -74.6, -5.2 -74.6 L 5.2 -74.6 C 11.5 -74.6, 15.4 -77.8, 15.4 -84 L 15.4 -94"
                     fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.88" />
-
-              <!-- 3. Head-On Cylindrical Swivel Shank (y=-61..-24) -->
-              <!-- Upper Narrow Stem (width 8px) -->
               <rect x="-4" y="-61.5" width="8" height="21" rx="1" fill="url(#chromeShank)" stroke="#92959A" stroke-width="0.55" />
-              <!-- Middle Smooth Collar Sleeve (width 9px, spans smoothly across top edge y=-33.5) -->
               <rect x="-4.5" y="-40.5" width="9" height="14.5" rx="1.2" fill="url(#chromeShank)" stroke="#888B90" stroke-width="0.55" />
-              <!-- Delicate Brushed Collar Seam Lines -->
               <line x1="-4.2" y1="-36.5" x2="4.2" y2="-36.5" stroke="#7A7D82" stroke-width="0.7" opacity="0.45" />
               <line x1="-4.2" y1="-27.5" x2="4.2" y2="-27.5" stroke="#7A7D82" stroke-width="0.7" opacity="0.45" />
-
-              <!-- 4. Narrow Hook Prong Passing Across Header & Terminating Inside Oblong Slot (y=-26..+3.5) -->
               <path d="M -3.2 -26 L -3.2 0.3 C -3.2 4.6, 3.2 4.6, 3.2 0.3 L 3.2 -26 Z"
                     fill="url(#chromeProng)" stroke="#74777C" stroke-width="0.65" />
-              <!-- Crisp Center Highlight Reflection -->
               <line x1="0.2" y1="-60" x2="0.2" y2="2.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.92" />
             </g>
           </svg>
-
         </div>
 
-        <!-- Bottom Giant Static Name in Background (Condensed to 78% width) -->
+        <!-- Bottom Giant Static Name in Background -->
         <div class="static-name-hero select-none">
-          <span class="font-hero-name-condensed leading-none text-[#111214] font-normal whitespace-nowrap text-center">
+          <span class="font-hero-name-condensed leading-none text-[#111111] font-normal whitespace-nowrap text-center">
             DEEPAK SHARMA
           </span>
         </div>
-
       </div>
 
-      <!-- Verified Credentials Quick Spec Matrix (Detailed Companion Card) -->
-      <div id="about-narrative" class="surface-panel rounded-[20px] p-8 sm:p-10 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3E5EA] pb-5">
+      <!-- Credentials Matrix -->
+      <div id="about-narrative" class="space-y-8 border-t border-black/15 pt-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div class="text-xs font-sans font-semibold uppercase tracking-widest text-[#2F5BFF] mb-1">ACCREDITED ENGINEERING PROFILE</div>
-            <h3 class="text-2xl sm:text-3xl font-serif text-[#111214]">
-              Deepak Sharma — Technical Identity & Clearance
-            </h3>
+            <div class="section-label-muted mb-2">Accredited Engineering Profile</div>
+            <h2 class="text-[30px] sm:text-[38px] font-normal tracking-[-0.02em] text-[#111111] leading-tight">
+              Deepak Sharma — Technical Identity &amp; Clearance
+            </h2>
           </div>
-          <span class="text-xs font-sans font-semibold px-3 py-1 rounded-full bg-white text-[#2F5BFF] border border-[#E3E5EA] self-start sm:self-auto shadow-sm">
-            ● ACTIVE CANDIDATE
-          </span>
+          <span class="text-[12px] font-mono text-[#065CB8]">● ACTIVE CANDIDATE</span>
         </div>
 
-        <!-- 4-Column Metadata Overview -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-sans text-xs">
-          <div class="bg-white border border-[#E3E5EA] rounded-[12px] p-4 shadow-sm">
-            <div class="text-[10px] text-[#9A9DA5] uppercase font-semibold tracking-wider mb-1">PROGRAM DEGREE</div>
-            <div class="text-[#111214] font-semibold text-sm">B.Tech – Industrial IoT</div>
-            <div class="text-[11px] text-[#55585F] mt-0.5">Class of 2027</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-black/10 pt-6">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.06em] text-[#595959] mb-1">Program Degree</div>
+            <div class="text-[16px] text-[#111111] font-medium">B.Tech – Industrial IoT</div>
+            <div class="text-[13px] text-[#595959] mt-0.5">Class of 2027</div>
           </div>
-
-          <div class="bg-white border border-[#E3E5EA] rounded-[12px] p-4 shadow-sm">
-            <div class="text-[10px] text-[#9A9DA5] uppercase font-semibold tracking-wider mb-1">INSTITUTION</div>
-            <div class="text-[#111214] font-semibold text-sm">PCE Nagpur</div>
-            <div class="text-[11px] text-[#55585F] mt-0.5">Priyadarshini College of Eng.</div>
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.06em] text-[#595959] mb-1">Institution</div>
+            <div class="text-[16px] text-[#111111] font-medium">PCE Nagpur</div>
+            <div class="text-[13px] text-[#595959] mt-0.5">Priyadarshini College of Eng.</div>
           </div>
-
-          <div class="bg-white border border-[#E3E5EA] rounded-[12px] p-4 shadow-sm">
-            <div class="text-[10px] text-[#9A9DA5] uppercase font-semibold tracking-wider mb-1">PRIMARY DOMAIN</div>
-            <div class="text-[#2F5BFF] font-semibold text-sm">Embedded + Full-Stack AI</div>
-            <div class="text-[11px] text-[#55585F] mt-0.5">Silicon to Cloud</div>
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.06em] text-[#595959] mb-1">Primary Domain</div>
+            <div class="text-[16px] text-[#0972DD] font-medium">Embedded + Full-Stack AI</div>
+            <div class="text-[13px] text-[#595959] mt-0.5">Silicon to Cloud</div>
           </div>
-
-          <div class="bg-white border border-[#E3E5EA] rounded-[12px] p-4 shadow-sm">
-            <div class="text-[10px] text-[#9A9DA5] uppercase font-semibold tracking-wider mb-1">LOCATION & MOBILITY</div>
-            <div class="text-[#111214] font-semibold text-sm">Nagpur, India</div>
-            <div class="text-[11px] text-[#2F5BFF] font-semibold mt-0.5">Remote & Relocation Ready</div>
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.06em] text-[#595959] mb-1">Location &amp; Mobility</div>
+            <div class="text-[16px] text-[#111111] font-medium">Nagpur, India</div>
+            <div class="text-[13px] text-[#065CB8] mt-0.5">Remote &amp; Relocation Ready</div>
           </div>
         </div>
       </div>
 
-      <!-- Biography Section -->
-      <div class="surface-panel rounded-[20px] p-8 sm:p-10 space-y-4">
-        <h3 class="text-2xl font-serif text-[#111214]">Systems Engineering Biography</h3>
-        <p class="font-body text-[#55585F]">
-          I am centered on end-to-end systems engineering: acquiring physical telemetry from embedded sensors, routing it through resilient backend architectures, and analyzing or augmenting it with applied artificial intelligence.
-        </p>
-        <p class="font-body text-[#55585F]">
-          Where conventional software engineering often treats the physical world as an abstraction, my academic training in Industrial IoT forces me to account for real-world constraints—network bandwidth, packet loss, processor cycle limitations, and power efficiency. This hardware discipline directly informs how I architect web backends and deploy machine learning pipelines: prioritize low latency, reduce memory bloat, and build robust failover mechanisms.
-        </p>
+      <!-- Systems Engineering Biography -->
+      <div class="editorial-split border-t border-black/15 pt-10">
+        <div class="section-label-muted">Systems Biography</div>
+        <div class="space-y-4 text-[16px] text-[#595959] leading-relaxed">
+          <p>
+            I am centered on end-to-end systems engineering: acquiring physical telemetry from embedded sensors, routing it through resilient backend architectures, and analyzing or augmenting it with applied artificial intelligence.
+          </p>
+          <p>
+            Where conventional software engineering often treats the physical world as an abstraction, my academic training in Industrial IoT forces me to account for real-world constraints—network bandwidth, packet loss, processor cycle limitations, and power efficiency. This hardware discipline directly informs how I architect web backends and deploy machine learning pipelines: prioritize low latency, reduce memory bloat, and build robust failover mechanisms.
+          </p>
+        </div>
       </div>
 
-      <!-- 3-Phase Silicon-to-Cloud Journey -->
-      <div>
-        <h2 class="text-3xl font-serif text-[#111214] mb-8">
+      <!-- 3-Phase Silicon-to-Cloud Journey (Numbered Hairline Rows) -->
+      <div class="space-y-6 border-t border-black/15 pt-10">
+        <h2 class="text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#111111]">
           The Engineering Journey: Silicon to Cloud
         </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
-          <div class="surface-panel rounded-[20px] p-8 hover-card">
-            <div class="text-[#E8244C] font-sans text-xs font-semibold uppercase tracking-wider mb-2">PHASE 1</div>
-            <h3 class="text-xl font-serif text-[#111214] mb-3">Silicon & Hardware Foundations</h3>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed">
+        <div class="hairline-list">
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">01 / PHASE 1</div>
+            <div class="hairline-row-title text-[#111111]">Silicon &amp; Hardware Foundations</div>
+            <div class="text-[14px] text-[#595959] leading-relaxed">
               Writing C++ firmware for the ESP32 and ESP8266 taught me to think from the silicon up: configuring hardware registers, handling direct memory access (DMA), mitigating hardware bounce, and mastering I2C/SPI communication buses under memory constraints.
-            </p>
+            </div>
           </div>
-
-          <div class="surface-panel rounded-[20px] p-8 hover-card">
-            <div class="text-[#2F5BFF] font-sans text-xs font-semibold uppercase tracking-wider mb-2">PHASE 2</div>
-            <h3 class="text-xl font-serif text-[#111214] mb-3">Distributed Web Backends & APIs</h3>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed">
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">02 / PHASE 2</div>
+            <div class="hairline-row-title text-[#111111]">Distributed Web Backends &amp; APIs</div>
+            <div class="text-[14px] text-[#595959] leading-relaxed">
               Edge sensors are only as powerful as the systems ingesting their data. Expanded into full-stack engineering: mastering TypeScript, constructing RESTful APIs in Node.js and FastAPI, structuring relational and NoSQL databases, and building responsive Next.js dashboards.
-            </p>
+            </div>
           </div>
-
-          <div class="surface-panel rounded-[20px] p-8 hover-card">
-            <div class="text-[#2F8DF5] font-sans text-xs font-semibold uppercase tracking-wider mb-2">PHASE 3</div>
-            <h3 class="text-xl font-serif text-[#111214] mb-3">Applied AI & Agentic Systems</h3>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed">
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">03 / PHASE 3</div>
+            <div class="hairline-row-title text-[#111111]">Applied AI &amp; Agentic Systems</div>
+            <div class="text-[14px] text-[#595959] leading-relaxed">
               Focusing on applied AI engineering rather than simple prompt wrappers: computer vision with YOLO, time-series anomaly detection with Scikit-learn, and building custom Model Context Protocol (MCP) servers connecting LLMs safely to local developer tools and databases.
-            </p>
+            </div>
           </div>
-
         </div>
       </div>
 
       <!-- Technical Philosophy & Core Principles -->
-      <div>
-        <h2 class="text-3xl font-serif text-[#111214] mb-8">
-          Technical Philosophy & Engineering Principles
+      <div class="space-y-6 border-t border-black/15 pt-10">
+        <h2 class="text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#111111]">
+          Technical Philosophy &amp; Engineering Principles
         </h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          
-          <div class="surface-panel rounded-[16px] p-6">
-            <div class="text-[#2F5BFF] font-sans text-xs font-semibold tracking-wide mb-1.5 uppercase">01. FIRST-PRINCIPLES ARCHITECTURE</div>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed">
+        <div class="hairline-list">
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">01</div>
+            <div class="hairline-row-title text-[#111111]">First-Principles Architecture</div>
+            <div class="text-[14px] text-[#595959] leading-relaxed">
               Every engineering decision begins with data contracts, physical constraints, and potential failure modes. I avoid copy-paste solutions and bloated dependencies.
-            </p>
+            </div>
           </div>
-
-          <div class="surface-panel rounded-[16px] p-6">
-            <div class="text-[#2F5BFF] font-sans text-xs font-semibold tracking-wide mb-1.5 uppercase">02. RESOURCE EFFICIENCY IS MANDATORY</div>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed">
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">02</div>
+            <div class="hairline-row-title text-[#111111]">Resource Efficiency Is Mandatory</div>
+            <div class="text-[14px] text-[#595959] leading-relaxed">
               Whether managing 512KB of internal microcontroller SRAM or optimizing database query indices in a cloud environment, unnecessary computational overhead is an architectural defect.
-            </p>
+            </div>
           </div>
-
-          <div class="surface-panel rounded-[16px] p-6">
-            <div class="text-[#2F5BFF] font-sans text-xs font-semibold tracking-wide mb-1.5 uppercase">03. HONEST SYSTEM BOUNDARIES</div>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed">
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">03</div>
+            <div class="hairline-row-title text-[#111111]">Honest System Boundaries</div>
+            <div class="text-[14px] text-[#595959] leading-relaxed">
               A prototype on a breadboard is an experimental validation, not a certified industrial appliance. I maintain strict transparency about project maturity, test coverage, and environmental limitations.
-            </p>
+            </div>
           </div>
-
-          <div class="surface-panel rounded-[16px] p-6">
-            <div class="text-[#2F5BFF] font-sans text-xs font-semibold tracking-wide mb-1.5 uppercase">04. RESILIENCE OVER OPTIMISM</div>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed">
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">04</div>
+            <div class="hairline-row-title text-[#111111]">Resilience Over Optimism</div>
+            <div class="text-[14px] text-[#595959] leading-relaxed">
               Physical networks drop packets, sensors experience thermal drift, and external APIs time out. Reliable systems are designed with retry policies, fallback states, and asynchronous architectures.
-            </p>
+            </div>
           </div>
-
         </div>
       </div>
 
-      <!-- Education & Academic Foundation -->
-      <div class="surface-panel rounded-[20px] p-8 sm:p-10">
-        <div class="text-xs font-sans font-semibold uppercase tracking-wider text-[#2F5BFF] mb-1">ACADEMIC FOUNDATION</div>
-        <h3 class="text-2xl font-serif text-[#111214] mb-1">
-          B.Tech in Industrial IoT Engineering
-        </h3>
-        <div class="text-xs text-[#9A9DA5] font-sans mb-4">
-          Priyadarshini College of Engineering, Nagpur · Class of 2027
+      <!-- Academic Foundation -->
+      <div class="editorial-split border-t border-black/15 pt-10">
+        <div>
+          <div class="text-[12px] font-mono uppercase tracking-[0.06em] text-[#0972DD] mb-1">Academic Foundation</div>
+          <div class="text-[13px] text-[#595959]">Priyadarshini College of Engineering, Nagpur · Class of 2027</div>
         </div>
-        <p class="font-body text-[#55585F]">
-          Coursework and laboratory research spanning embedded microprocessor design, digital electronics, analog-to-digital signal conditioning, sensor telemetry, and computer network architecture.
-        </p>
+        <div class="space-y-3">
+          <h3 class="text-[24px] font-normal text-[#111111]">B.Tech in Industrial IoT Engineering</h3>
+          <p class="text-[15px] text-[#595959] leading-relaxed">
+            Coursework and laboratory research spanning embedded microprocessor design, digital electronics, analog-to-digital signal conditioning, sensor telemetry, and computer network architecture.
+          </p>
+        </div>
       </div>
 
     </section>
 
     <!-- ------------------------------------------------------------------- -->
-    <!-- VIEW 3: PROJECTS PAGE (ALL 5 CASE STUDIES)                          -->
+    <!-- VIEW 3: PROJECTS PAGE (ALL 6 CASE STUDIES)                          -->
     <!-- ------------------------------------------------------------------- -->
-    <section id="view-projects" class="hidden space-y-10">
-      
-      <div>
-        <span class="text-xs font-sans font-semibold uppercase tracking-widest text-[#2F5BFF]">Technical Case Studies</span>
-        <h1 class="text-4xl sm:text-5xl font-serif text-[#111214] mt-1 mb-3">
-          Systems Engineered & Verified
-        </h1>
-        <p class="text-base font-serif text-[#55585F] max-w-2xl">
-          Detailed technical breakdowns across embedded hardware, agentic AI pipelines, and production web applications. Click any case study to inspect the architecture data flow and engineering challenges.
-        </p>
-      </div>
+    <section id="view-projects" class="hidden pt-28 pb-20 space-y-14">
 
-      <!-- Open-Source Agentic Tooling & System Ecosystem Banner -->
-      <div class="surface-panel rounded-[20px] p-6 sm:p-8 border border-[#E3E5EA] dark:border-[#232838] bg-[#F8F9FB] dark:bg-[#13161F]">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="w-2 h-2 rounded-full bg-[#2F5BFF] animate-pulse"></span>
-              <span class="text-xs font-mono uppercase tracking-wider text-[#2F5BFF] font-semibold">Active Engineering Infrastructure</span>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-serif text-[#111214] dark:text-[#F3F5F9] mb-2">
-              Agentic Tooling & Autonomous Pipelines
-            </h3>
-            <p class="text-sm font-sans text-[#55585F] dark:text-[#9EA5B5] max-w-2xl leading-relaxed">
-              Empowering local development and prototype evaluation using Garry Tan's <strong class="text-[#111214] dark:text-[#F3F5F9]">gstack</strong> virtual engineering team review loops, <strong class="text-[#111214] dark:text-[#F3F5F9]">claude-mem</strong> persistent state streams, <strong class="text-[#111214] dark:text-[#F3F5F9]">Caveman</strong> token compression, and <strong class="text-[#111214] dark:text-[#F3F5F9]">Career-Ops</strong> skill verification.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 items-center">
-            <button onclick="window.runTerminalCommand('gstack')" class="px-3 py-1.5 rounded-full cursor-pill-thinking text-[11px] font-mono font-semibold uppercase tracking-wider transition-opacity hover:opacity-90 flex items-center gap-1.5 active:scale-95 cursor-pointer">
-              <span>⚡</span> <span>gstack</span>
-            </button>
-            <button onclick="window.runTerminalCommand('mem')" class="px-3 py-1.5 rounded-full cursor-pill-read text-[11px] font-mono font-semibold uppercase tracking-wider transition-opacity hover:opacity-90 flex items-center gap-1.5 active:scale-95 cursor-pointer">
-              <span>🧠</span> <span>claude-mem</span>
-            </button>
-            <button onclick="window.runTerminalCommand('cops')" class="px-3 py-1.5 rounded-full cursor-pill-grep text-[11px] font-mono font-semibold uppercase tracking-wider transition-opacity hover:opacity-90 flex items-center gap-1.5 active:scale-95 cursor-pointer">
-              <span>🛡️</span> <span>career-ops</span>
-            </button>
-            <button onclick="window.runTerminalCommand('caveman')" class="px-3 py-1.5 rounded-full cursor-pill-edit text-[11px] font-mono font-semibold uppercase tracking-wider transition-opacity hover:opacity-90 flex items-center gap-1.5 active:scale-95 cursor-pointer">
-              <span>🗜️</span> <span>caveman</span>
-            </button>
+      <div class="editorial-split border-b border-black/15 pb-10">
+        <div>
+          <span class="section-label-muted">Technical Case Studies · 6 Systems</span>
+          <h1 class="text-[36px] sm:text-[52px] font-normal tracking-[-0.025em] text-[#111111] mt-2 leading-[1.06]">
+            Systems Engineered &amp; Verified
+          </h1>
+        </div>
+        <div class="space-y-4">
+          <p class="text-[16px] text-[#595959] leading-relaxed">
+            Six documented case studies across embedded hardware, agentic MCP protocols, industrial MQTT telemetry, SaaS web architecture, ML anomaly detection, and RapidXAI 2025 technical ghostwriting. Click any project to inspect its data flow and engineering challenges.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <span class="text-[11px] font-mono uppercase text-[#595959]">Agentic Infrastructure:</span>
+            <a href="#/skills" onclick="setTimeout(()=>window.runTerminalCommand('gstack'), 60)" class="skill-pill skill-pill-ai">01 gstack</a>
+            <a href="#/skills" onclick="setTimeout(()=>window.runTerminalCommand('mem'), 60)" class="skill-pill skill-pill-iot">02 claude-mem</a>
+            <a href="#/skills" onclick="setTimeout(()=>window.runTerminalCommand('cops'), 60)" class="skill-pill skill-pill-agent">03 career-ops</a>
+            <a href="#/skills" onclick="setTimeout(()=>window.runTerminalCommand('caveman'), 60)" class="skill-pill skill-pill-neutral">04 caveman</a>
           </div>
         </div>
       </div>
 
-      <!-- Projects Grid (All 5 Projects) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Flat 2-Column Editorial Grid (Large Images, Minimal Captions) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
 
         <!-- Project 1 -->
-        <div class="surface-panel rounded-[20px] p-6 sm:p-8 hover-card flex flex-col justify-between">
-          <div>
-            <div class="rounded-[14px] overflow-hidden mb-5 border border-[#E3E5EA] dark:border-[#232838] aspect-video bg-[#0B0D13]">
-              <img src="assets/images/carousel/tc_01_smart_glasses.jpg" alt="ESP32-S3 AI Smart Glasses Prototype" class="w-full h-full object-cover">
+        <article class="flex flex-col justify-between space-y-4 pb-8 border-b border-black/10">
+          <div class="space-y-4">
+            <div class="overflow-hidden border border-black/10 aspect-video bg-[#111111]">
+              <img src="assets/images/carousel/tc_01_smart_glasses.jpg" alt="ESP32-S3 AI Smart Glasses Prototype" width="736" height="736" loading="lazy" class="w-full h-full object-cover">
             </div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="skill-pill skill-pill-iot text-[10px]">
-                Embedded Systems · Edge AI
-              </span>
-              <span class="text-[11px] font-sans font-semibold text-[#9A9DA5]">7TH SEM FINAL YR · 29-6-2026 TO 30-11-2026</span>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.04em]">
+              <span class="text-[#0972DD]">01 · Embedded Systems · Edge AI</span>
+              <span class="text-[#595959]">7TH SEM FINAL YR · 29-6-2026 TO 30-11-2026</span>
             </div>
-            <h3 class="text-2xl font-serif text-[#111214] mb-2 leading-tight">
+            <h3 class="text-[26px] font-normal tracking-[-0.02em] text-[#111111] leading-snug">
               ESP32-S3 AI Smart Glasses Prototype
             </h3>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-              7th Semester Final Year Project (29-6-2026 to 30-11-2026). A wearable edge-computing hardware prototype integrating camera capture, I2S digital audio recording, and low-latency cloud multimodal AI inference on an ESP32-S3 dual-core microcontroller.
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              7th Semester Final Year Project (29-6-2026 to 30-11-2026). Wearable hardware prototype integrating OV2640 vision, I2S digital audio recording, and cloud multimodal inference.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-8">
-              <span class="skill-pill skill-pill-iot">ESP32-S3</span>
-              <span class="skill-pill skill-pill-iot">C++</span>
-              <span class="skill-pill skill-pill-iot">FreeRTOS</span>
-              <span class="skill-pill skill-pill-neutral">PSRAM DMA</span>
-              <span class="skill-pill skill-pill-neutral">FastAPI</span>
-            </div>
           </div>
-          <button onclick="window.openProjectModal('smart-glasses')" class="btn-ghost w-full">
-            Inspect Architecture & Challenges →
-          </button>
-        </div>
+          <div class="flex items-center justify-between gap-4 pt-2">
+            <span class="text-[12px] font-mono text-[#595959]">ESP32-S3 · FreeRTOS · PSRAM DMA · FastAPI</span>
+            <button type="button" onclick="window.openProjectModal('smart-glasses')" class="circle-arrow-link text-[#0972DD] flex-shrink-0">
+              <span>Inspect</span>
+              <span class="circle-arrow-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" /></svg>
+              </span>
+            </button>
+          </div>
+        </article>
 
         <!-- Project 2 -->
-        <div class="surface-panel rounded-[20px] p-6 sm:p-8 hover-card flex flex-col justify-between">
-          <div>
-            <div class="rounded-[14px] overflow-hidden mb-5 border border-[#E3E5EA] dark:border-[#232838] aspect-video bg-[#0B0D13]">
-              <img src="assets/images/carousel/tc_02_agentic_mcp.jpg" alt="Agentic AI & Custom MCP Server" class="w-full h-full object-cover">
+        <article class="flex flex-col justify-between space-y-4 pb-8 border-b border-black/10">
+          <div class="space-y-4">
+            <div class="overflow-hidden border border-black/10 aspect-video bg-[#111111]">
+              <img src="assets/images/carousel/tc_02_agentic_mcp.jpg" alt="Agentic AI & Custom MCP Server" width="735" height="700" loading="lazy" class="w-full h-full object-cover">
             </div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="skill-pill skill-pill-agent text-[10px]">
-                Agentic AI · Model Context Protocol
-              </span>
-              <span class="text-[11px] font-sans font-semibold text-[#9A9DA5]">WORKING SYSTEM</span>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.04em]">
+              <span class="text-[#0972DD]">02 · Agentic AI · MCP Protocol</span>
+              <span class="text-[#595959]">Working System</span>
             </div>
-            <h3 class="text-2xl font-serif text-[#111214] mb-2 leading-tight">
-              Agentic AI & Custom MCP Server
+            <h3 class="text-[26px] font-normal tracking-[-0.02em] text-[#111111] leading-snug">
+              Agentic AI &amp; Custom MCP Server
             </h3>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-              Standardized tool-calling infrastructure conforming to the Model Context Protocol (MCP), connecting LLMs to localized developer tools and automated n8n workflows.
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Standardized JSON-RPC 2.0 tool-calling infrastructure connecting LLMs to localized developer tools, persistent memory streams, and automated n8n workflows.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-8">
-              <span class="skill-pill skill-pill-agent">MCP Protocol</span>
-              <span class="skill-pill skill-pill-agent">gstack</span>
-              <span class="skill-pill skill-pill-agent">claude-mem</span>
-              <span class="skill-pill skill-pill-neutral">Caveman</span>
-              <span class="skill-pill skill-pill-neutral">Python</span>
-              <span class="skill-pill skill-pill-neutral">JSON-RPC 2.0</span>
-              <span class="skill-pill skill-pill-neutral">n8n</span>
-            </div>
           </div>
-          <button onclick="window.openProjectModal('agentic-mcp')" class="btn-ghost w-full">
-            Inspect Architecture & Challenges →
-          </button>
-        </div>
+          <div class="flex items-center justify-between gap-4 pt-2">
+            <span class="text-[12px] font-mono text-[#595959]">MCP · Python · Pydantic · n8n</span>
+            <button type="button" onclick="window.openProjectModal('agentic-mcp')" class="circle-arrow-link text-[#0972DD] flex-shrink-0">
+              <span>Inspect</span>
+              <span class="circle-arrow-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" /></svg>
+              </span>
+            </button>
+          </div>
+        </article>
 
         <!-- Project 3 -->
-        <div class="surface-panel rounded-[20px] p-6 sm:p-8 hover-card flex flex-col justify-between">
-          <div>
-            <div class="rounded-[14px] overflow-hidden mb-5 border border-[#E3E5EA] dark:border-[#232838] aspect-video bg-[#0B0D13]">
-              <img src="assets/images/carousel/tc_03_iiot_telemetry.jpg" alt="Industrial IoT Telemetry Platform" class="w-full h-full object-cover">
+        <article class="flex flex-col justify-between space-y-4 pb-8 border-b border-black/10">
+          <div class="space-y-4">
+            <div class="overflow-hidden border border-black/10 aspect-video bg-[#111111]">
+              <img src="assets/images/carousel/tc_03_iiot_telemetry.jpg" alt="Industrial IoT Telemetry Platform" width="736" height="736" loading="lazy" class="w-full h-full object-cover">
             </div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="skill-pill skill-pill-ai text-[10px]">
-                Industrial IoT · Embedded Telemetry
-              </span>
-              <span class="text-[11px] font-sans font-semibold text-[#9A9DA5]">LAB SETUP</span>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.04em]">
+              <span class="text-[#0972DD]">03 · Industrial IoT · Edge Telemetry</span>
+              <span class="text-[#595959]">Lab Setup</span>
             </div>
-            <h3 class="text-2xl font-serif text-[#111214] mb-2 leading-tight">
+            <h3 class="text-[26px] font-normal tracking-[-0.02em] text-[#111111] leading-snug">
               Industrial IoT Telemetry Platform
             </h3>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-              Distributed telemetry pipeline capturing physical sensor metrics with edge filtering, resilient MQTT communication loops, and a live WebSocket dashboard.
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Distributed telemetry pipeline capturing physical sensor metrics with edge filtering, resilient MQTT QoS 1 loops, and a live WebSocket dashboard.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-8">
-              <span class="skill-pill skill-pill-iot">ESP32</span>
-              <span class="skill-pill skill-pill-iot">MQTT (QoS 1)</span>
-              <span class="skill-pill skill-pill-ai">Node.js</span>
-              <span class="skill-pill skill-pill-neutral">WebSockets</span>
-              <span class="skill-pill skill-pill-neutral">MongoDB</span>
-            </div>
           </div>
-          <button onclick="window.openProjectModal('iiot-telemetry')" class="btn-ghost w-full">
-            Inspect Architecture & Challenges →
-          </button>
-        </div>
+          <div class="flex items-center justify-between gap-4 pt-2">
+            <span class="text-[12px] font-mono text-[#595959]">ESP32 · MQTT QoS 1 · Node.js · MongoDB</span>
+            <button type="button" onclick="window.openProjectModal('iiot-telemetry')" class="circle-arrow-link text-[#0972DD] flex-shrink-0">
+              <span>Inspect</span>
+              <span class="circle-arrow-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" /></svg>
+              </span>
+            </button>
+          </div>
+        </article>
 
         <!-- Project 4 -->
-        <div class="surface-panel rounded-[20px] p-6 sm:p-8 hover-card flex flex-col justify-between">
-          <div>
-            <div class="rounded-[14px] overflow-hidden mb-5 border border-[#E3E5EA] dark:border-[#232838] aspect-video bg-[#0B0D13]">
-              <img src="assets/images/carousel/tc_04_fullstack_saas.jpg" alt="Production Full-Stack SaaS MVP" class="w-full h-full object-cover">
+        <article class="flex flex-col justify-between space-y-4 pb-8 border-b border-black/10">
+          <div class="space-y-4">
+            <div class="overflow-hidden border border-black/10 aspect-video bg-[#111111]">
+              <img src="assets/images/carousel/tc_04_fullstack_saas.jpg" alt="Production Full-Stack SaaS MVP" width="736" height="736" loading="lazy" class="w-full h-full object-cover">
             </div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="skill-pill skill-pill-ai text-[10px]">
-                Full-Stack · SaaS Application
-              </span>
-              <span class="text-[11px] font-sans font-semibold text-[#9A9DA5]">FUNCTIONAL MVP</span>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.04em]">
+              <span class="text-[#0972DD]">04 · Full-Stack · SaaS Application</span>
+              <span class="text-[#595959]">Functional MVP</span>
             </div>
-            <h3 class="text-2xl font-serif text-[#111214] mb-2 leading-tight">
+            <h3 class="text-[26px] font-normal tracking-[-0.02em] text-[#111111] leading-snug">
               Production Full-Stack SaaS MVP
             </h3>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-              Scalable multi-tenant web application demonstrating enterprise patterns: secure authentication, role-based access control (RBAC), structured schemas, and sub-second transitions.
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Multi-tenant web application demonstrating enterprise patterns: secure authentication, role-based access control (RBAC), structured schemas, and sub-second transitions.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-8">
-              <span class="skill-pill skill-pill-ai">Next.js App Router</span>
-              <span class="skill-pill skill-pill-ai">TypeScript</span>
-              <span class="skill-pill skill-pill-neutral">Node.js</span>
-              <span class="skill-pill skill-pill-neutral">MongoDB</span>
-              <span class="skill-pill skill-pill-neutral">Tailwind CSS</span>
-            </div>
           </div>
-          <button onclick="window.openProjectModal('fullstack-saas')" class="btn-ghost w-full">
-            Inspect Architecture & Challenges →
-          </button>
-        </div>
+          <div class="flex items-center justify-between gap-4 pt-2">
+            <span class="text-[12px] font-mono text-[#595959]">Next.js · TypeScript · Node.js · MongoDB</span>
+            <button type="button" onclick="window.openProjectModal('fullstack-saas')" class="circle-arrow-link text-[#0972DD] flex-shrink-0">
+              <span>Inspect</span>
+              <span class="circle-arrow-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" /></svg>
+              </span>
+            </button>
+          </div>
+        </article>
 
         <!-- Project 5 -->
-        <div class="surface-panel rounded-[20px] p-6 sm:p-8 hover-card flex flex-col justify-between">
-          <div>
-            <div class="rounded-[14px] overflow-hidden mb-5 border border-[#E3E5EA] dark:border-[#232838] aspect-video bg-[#0B0D13]">
-              <img src="assets/images/carousel/tc_05_anomaly_detection.jpg" alt="ML Multivariate Anomaly Detection Pipeline" class="w-full h-full object-cover">
+        <article class="flex flex-col justify-between space-y-4 pb-8 border-b border-black/10">
+          <div class="space-y-4">
+            <div class="overflow-hidden border border-black/10 aspect-video bg-[#111111]">
+              <img src="assets/images/carousel/tc_05_anomaly_detection.jpg" alt="ML Multivariate Anomaly Detection Pipeline" width="682" height="1024" loading="lazy" class="w-full h-full object-cover">
             </div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="skill-pill skill-pill-agent text-[10px]">
-                Machine Learning · Data Engineering
-              </span>
-              <span class="text-[11px] font-sans font-semibold text-[#9A9DA5]">VALIDATED PIPELINE</span>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.04em]">
+              <span class="text-[#0972DD]">05 · Machine Learning · Data Engineering</span>
+              <span class="text-[#595959]">Validated Pipeline</span>
             </div>
-            <h3 class="text-2xl font-serif text-[#111214] mb-2 leading-tight">
+            <h3 class="text-[26px] font-normal tracking-[-0.02em] text-[#111111] leading-snug">
               ML Multivariate Anomaly Detection Pipeline
             </h3>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-              An unsupervised machine learning pipeline developed in Python to detect anomalous operating states, equipment degradation trends, and irregular activity patterns across multi-sensor time-series datasets.
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Unsupervised Isolation Forest pipeline in Python detecting anomalous operating states and degradation trends across multi-sensor time-series streams.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-8">
-              <span class="skill-pill skill-pill-agent">Python</span>
-              <span class="skill-pill skill-pill-agent">Scikit-learn</span>
-              <span class="skill-pill skill-pill-neutral">Isolation Forest</span>
-              <span class="skill-pill skill-pill-neutral">NumPy</span>
-              <span class="skill-pill skill-pill-neutral">Pandas</span>
-              <span class="skill-pill skill-pill-neutral">FastAPI</span>
-            </div>
           </div>
-          <button onclick="window.openProjectModal('anomaly-detection')" class="btn-ghost w-full">
-            Inspect Architecture & Challenges →
-          </button>
-        </div>
-
-        <!-- Project 6: Technical Ghostwriting (2025) -->
-        <div class="surface-panel rounded-[20px] p-6 sm:p-8 hover-card flex flex-col justify-between">
-          <div>
-            <div class="rounded-[14px] overflow-hidden mb-5 border border-[#E3E5EA] dark:border-[#232838] aspect-video bg-[#11141E] p-5 flex flex-col justify-between text-left relative">
-              <div class="flex items-center justify-between text-[10px] font-mono text-[#8E9CAE]">
-                <span>RAPIDXAI // EDITORIAL SYSTEMS</span>
-                <span class="px-2 py-0.5 rounded bg-[#2F5BFF]/20 text-[#7AA2FF] font-semibold">2025</span>
-              </div>
-              <div class="space-y-1.5">
-                <div class="font-serif text-xl sm:text-2xl text-white leading-snug">Technical Ghostwriting &amp; AI Systems Authority</div>
-                <div class="text-[11px] font-mono text-[#9EA5B5]">LLMs · Agentic Workflows · Executive Thought Leadership</div>
-              </div>
-              <div class="flex items-center gap-2 text-[10px] font-mono text-[#68738A]">
-                <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
-                <span>CONTRACT &amp; ACCOUNT DELIVERY</span>
-              </div>
-            </div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="skill-pill skill-pill-agent text-[10px]">
-                Technical Ghostwriting · AI Systems
+          <div class="flex items-center justify-between gap-4 pt-2">
+            <span class="text-[12px] font-mono text-[#595959]">Python · Scikit-learn · NumPy · Pandas</span>
+            <button type="button" onclick="window.openProjectModal('anomaly-detection')" class="circle-arrow-link text-[#0972DD] flex-shrink-0">
+              <span>Inspect</span>
+              <span class="circle-arrow-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" /></svg>
               </span>
-              <span class="text-[11px] font-sans font-semibold text-[#9A9DA5]">2025</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="flex flex-col justify-between space-y-4 pb-8 border-b border-black/10">
+          <div class="space-y-4">
+            <div class="border border-black/10 aspect-video bg-[#171717] p-6 sm:p-8 flex flex-col justify-between text-left">
+              <div class="flex items-center justify-between text-[11px] font-mono text-[#A6A6AA]">
+                <span>RAPIDXAI // EDITORIAL SYSTEMS</span>
+                <span class="text-[#6DB3FF]">2025</span>
+              </div>
+              <div class="space-y-2">
+                <div class="text-[22px] sm:text-[26px] font-normal tracking-[-0.02em] text-[#FDFDFD] leading-snug">
+                  Technical Ghostwriting &amp; AI Systems Authority
+                </div>
+                <div class="text-[12px] font-mono text-[#A6A6AA]">
+                  LLMs · Agentic Workflows · Client Account Strategy
+                </div>
+              </div>
+              <div class="text-[11px] font-mono text-[#A6A6AA]">
+                CONTRACT &amp; ACCOUNT DELIVERY
+              </div>
             </div>
-            <h3 class="text-2xl font-serif text-[#111214] mb-2 leading-tight">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.04em]">
+              <span class="text-[#0972DD]">06 · Technical Ghostwriting · AI Systems</span>
+              <span class="text-[#595959]">2025</span>
+            </div>
+            <h3 class="text-[26px] font-normal tracking-[-0.02em] text-[#111111] leading-snug">
               Technical Ghostwriting at RapidXAI (2025)
             </h3>
-            <p class="text-sm font-sans text-[#55585F] leading-relaxed mb-6">
-              Delivered technical ghostwriting, deep-dive LLM/agentic systems breakdowns, and client account publishing roadmaps in 2025—translating complex AI engineering concepts for founders and developer audiences.
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Delivered technical ghostwriting, deep-dive LLM/agentic systems breakdowns, and client account publishing roadmaps in 2025 for founders and developer audiences.
             </p>
-            <div class="flex flex-wrap gap-1.5 mb-8">
-              <span class="skill-pill skill-pill-agent">Technical Ghostwriting</span>
-              <span class="skill-pill skill-pill-agent">AI Architectures</span>
-              <span class="skill-pill skill-pill-neutral">Agentic Workflows</span>
-              <span class="skill-pill skill-pill-neutral">Account Management</span>
-            </div>
           </div>
-          <button onclick="window.openProjectModal('ghostwriting-2025')" class="btn-ghost w-full">
-            Inspect Deliverables &amp; Impact →
-          </button>
-        </div>
+          <div class="flex items-center justify-between gap-4 pt-2">
+            <span class="text-[12px] font-mono text-[#595959]">Ghostwriting · AI Architectures · Roadmaps</span>
+            <button type="button" onclick="window.openProjectModal('ghostwriting-2025')" class="circle-arrow-link text-[#0972DD] flex-shrink-0">
+              <span>Inspect</span>
+              <span class="circle-arrow-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" /></svg>
+              </span>
+            </button>
+          </div>
+        </article>
 
       </div>
 
     </section>
 
     <!-- ------------------------------------------------------------------- -->
-    <!-- VIEW 4: EXPERIENCE PAGE                                             -->
+    <!-- VIEW 4: EXPERIENCE PAGE (NUMBERED HAIRLINE ROWS)                    -->
     <!-- ------------------------------------------------------------------- -->
-    <section id="view-experience" class="hidden space-y-12">
-      
-      <div>
-        <span class="text-xs font-sans font-semibold uppercase tracking-widest text-[#2F5BFF]">Track Record</span>
-        <h1 class="text-4xl sm:text-5xl font-serif text-[#111214] mt-1 mb-2">
-          Experience & Leadership Timeline
-        </h1>
-        <p class="text-base font-serif text-[#55585F] max-w-2xl">
-          Practical roles, technical content strategy, freelance delivery, and academic engineering milestones.
+    <section id="view-experience" class="hidden pt-28 pb-20 space-y-16">
+
+      <div class="editorial-split border-b border-black/15 pb-10">
+        <div>
+          <span class="section-label-muted">Track Record</span>
+          <h1 class="text-[36px] sm:text-[52px] font-normal tracking-[-0.025em] text-[#111111] mt-2 leading-[1.06]">
+            Experience &amp; Timeline
+          </h1>
+        </div>
+        <p class="text-[16px] text-[#595959] leading-relaxed self-end">
+          Practical roles, technical content strategy at RapidXAI, freelance delivery, and academic engineering milestones.
         </p>
       </div>
 
-      <!-- Experience Cards -->
+      <!-- Professional Roles (Numbered Hairline Rows) -->
       <div class="space-y-6">
+        <div class="section-label-muted">Active &amp; Past Roles</div>
+        <div class="hairline-list">
 
-        <!-- Role 1: RapidXAI -->
-        <div class="surface-panel rounded-[20px] p-8 sm:p-10">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
-            <div>
-              <h3 class="text-2xl font-serif text-[#111214]">Technical Ghostwriting &amp; Account Management</h3>
-              <div class="text-xs text-[#2F5BFF] font-sans font-semibold mt-0.5">RapidXAI · Contract / Engagement</div>
+          <div class="hairline-row">
+            <div class="space-y-1">
+              <div class="text-[13px] font-mono text-[#0972DD]">01</div>
+              <div class="text-[12px] font-mono text-[#595959]">2025</div>
             </div>
-            <div class="text-xs text-[#9A9DA5] font-sans">2025</div>
-          </div>
-          <p class="font-body text-[#55585F] mb-6">
-            Researched emerging artificial intelligence technologies—including generative models, agentic workflows, and LLM development frameworks—ghostwriting authoritative technical documentation and thought-leadership articles for developer and executive audiences in 2025. Managed client account deliverables, publishing roadmaps, and technical accuracy reviews.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-agent">Technical Ghostwriting</span>
-            <span class="skill-pill skill-pill-agent">AI Architectures</span>
-            <span class="skill-pill skill-pill-neutral">Client Deliverables</span>
-            <span class="skill-pill skill-pill-neutral">Agentic Frameworks</span>
-          </div>
-        </div>
-
-        <!-- Role 2: Freelance -->
-        <div class="surface-panel rounded-[20px] p-8 sm:p-10">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
-            <div>
-              <h3 class="text-2xl font-serif text-[#111214]">Independent Full-Stack & Micro-IoT Solutions</h3>
-              <div class="text-xs text-[#2F5BFF] font-sans font-semibold mt-0.5">Freelance Client Engagements</div>
+            <div class="space-y-1">
+              <div class="hairline-row-title text-[#111111]">Technical Ghostwriting &amp; Account Management</div>
+              <div class="text-[13px] text-[#0972DD] font-medium">RapidXAI · Contract / Engagement</div>
             </div>
-            <div class="text-xs text-[#9A9DA5] font-sans">2023 – Present</div>
+            <div class="space-y-4">
+              <p class="text-[15px] text-[#595959] leading-relaxed">
+                Researched emerging artificial intelligence technologies—including generative models, agentic workflows, and LLM development frameworks—ghostwriting authoritative technical documentation and thought-leadership articles for developer and executive audiences in 2025. Managed client account deliverables, publishing roadmaps, and technical accuracy reviews.
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="skill-pill skill-pill-agent">Technical Ghostwriting</span>
+                <span class="skill-pill skill-pill-agent">AI Architectures</span>
+                <span class="skill-pill skill-pill-neutral">Client Deliverables</span>
+                <span class="skill-pill skill-pill-neutral">Agentic Frameworks</span>
+              </div>
+            </div>
           </div>
-          <p class="font-body text-[#55585F] mb-6">
-            Designed and deployed custom responsive web applications and landing pages for clients utilizing React, Next.js, and Tailwind CSS. Built secure RESTful API integrations and configured microcontroller circuits (ESP32/Arduino) with cloud telemetry communication.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-ai">React</span>
-            <span class="skill-pill skill-pill-ai">Next.js</span>
-            <span class="skill-pill skill-pill-neutral">REST APIs</span>
-            <span class="skill-pill skill-pill-iot">ESP32 Setup</span>
-          </div>
-        </div>
 
+          <div class="hairline-row">
+            <div class="space-y-1">
+              <div class="text-[13px] font-mono text-[#0972DD]">02</div>
+              <div class="text-[12px] font-mono text-[#595959]">2023 – Present</div>
+            </div>
+            <div class="space-y-1">
+              <div class="hairline-row-title text-[#111111]">Independent Full-Stack &amp; Micro-IoT Solutions</div>
+              <div class="text-[13px] text-[#0972DD] font-medium">Freelance Client Engagements</div>
+            </div>
+            <div class="space-y-4">
+              <p class="text-[15px] text-[#595959] leading-relaxed">
+                Designed and deployed custom responsive web applications and landing pages for clients utilizing React, Next.js, and Tailwind CSS. Built secure RESTful API integrations and configured microcontroller circuits (ESP32/Arduino) with cloud telemetry communication.
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="skill-pill skill-pill-ai">React</span>
+                <span class="skill-pill skill-pill-ai">Next.js</span>
+                <span class="skill-pill skill-pill-neutral">REST APIs</span>
+                <span class="skill-pill skill-pill-iot">ESP32 Setup</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
 
-      <!-- Chronological Timeline -->
-      <div>
-        <h2 class="text-3xl font-serif text-[#111214] mb-8">
+      <!-- Chronological Timeline (Numbered Hairline Rows) -->
+      <div class="space-y-6">
+        <h2 class="text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#111111]">
           Career Progression Timeline
         </h2>
 
-        <div class="border-l-2 border-[#E3E5EA] ml-4 pl-8 space-y-10">
-          
-          <div class="relative">
-            <span class="w-3.5 h-3.5 rounded-full bg-[#111214] absolute -left-[39px] top-1 border-2 border-white"></span>
-            <div class="text-xs font-sans font-semibold text-[#2F5BFF]">2023</div>
-            <h4 class="text-lg font-serif text-[#111214] mt-0.5">Commenced B.Tech in Industrial IoT Engineering</h4>
-            <p class="text-sm font-sans text-[#55585F] mt-1">Priyadarshini College of Engineering, Nagpur. Foundational study in C++, circuit theory, and microprocessors.</p>
+        <div class="hairline-list">
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">01 · 2023</div>
+            <div class="hairline-row-title text-[#111111]">Commenced B.Tech in Industrial IoT Engineering</div>
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Priyadarshini College of Engineering, Nagpur. Foundational study in C++, circuit theory, and microprocessors.
+            </p>
           </div>
 
-          <div class="relative">
-            <span class="w-3.5 h-3.5 rounded-full bg-[#2F5BFF] absolute -left-[39px] top-1 border-2 border-white"></span>
-            <div class="text-xs font-sans font-semibold text-[#2F5BFF]">2023 – 2024</div>
-            <h4 class="text-lg font-serif text-[#111214] mt-0.5">Full-Stack Expansion & Embedded Telemetry</h4>
-            <p class="text-sm font-sans text-[#55585F] mt-1">Mastered TypeScript, React, and REST APIs. Integrated ESP32/ESP8266 nodes with MQTT brokers and web dashboards.</p>
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">02 · 2023–2024</div>
+            <div class="hairline-row-title text-[#111111]">Full-Stack Expansion &amp; Embedded Telemetry</div>
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Mastered TypeScript, React, and REST APIs. Integrated ESP32/ESP8266 nodes with MQTT brokers and web dashboards.
+            </p>
           </div>
 
-          <div class="relative">
-            <span class="w-3.5 h-3.5 rounded-full bg-[#2F8DF5] absolute -left-[39px] top-1 border-2 border-white"></span>
-            <div class="text-xs font-sans font-semibold text-[#2F8DF5]">2025</div>
-            <h4 class="text-lg font-serif text-[#111214] mt-0.5">Technical Ghostwriting &amp; Account Management at RapidXAI</h4>
-            <p class="text-sm font-sans text-[#55585F] mt-1">Authored technical ghostwriting, AI research deliverables, and documentation on generative AI and agentic workflows.</p>
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">03 · 2025</div>
+            <div class="hairline-row-title text-[#111111]">Technical Ghostwriting &amp; Account Management at RapidXAI</div>
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Authored technical ghostwriting, AI research deliverables, and documentation on generative AI and agentic workflows.
+            </p>
           </div>
 
-          <div class="relative">
-            <span class="w-3.5 h-3.5 rounded-full bg-[#E8244C] absolute -left-[39px] top-1 border-2 border-white"></span>
-            <div class="text-xs font-sans font-semibold text-[#E8244C]">29 JUN 2026 – 30 NOV 2026 · 7TH SEM FINAL YEAR PROJECT</div>
-            <h4 class="text-lg font-serif text-[#111214] mt-0.5">ESP32-S3 AI Smart Glasses &amp; Wearable Edge Computing</h4>
-            <p class="text-sm font-sans text-[#55585F] mt-1">7th Semester Final Year Project (29-6-2026 to 30-11-2026): Engineered ESP32-S3 AI Smart Glasses prototype alongside custom MCP servers and ML anomaly pipelines.</p>
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#0972DD]">04 · 29 JUN – 30 NOV 2026</div>
+            <div class="hairline-row-title text-[#111111]">ESP32-S3 AI Smart Glasses (7th Sem Final Year Project)</div>
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              7th Semester Final Year Project (29-6-2026 to 30-11-2026): Engineered ESP32-S3 AI Smart Glasses prototype alongside custom MCP servers and ML anomaly pipelines.
+            </p>
           </div>
 
-          <div class="relative">
-            <span class="w-3.5 h-3.5 rounded-full bg-[#9A9DA5] absolute -left-[39px] top-1 border-2 border-white"></span>
-            <div class="text-xs font-sans font-semibold text-[#9A9DA5]">2027 (PROJECTED)</div>
-            <h4 class="text-lg font-serif text-[#111214] mt-0.5">B.Tech Degree Completion</h4>
-            <p class="text-sm font-sans text-[#55585F] mt-1">Targeting high-impact Software Engineering, AI Systems, or IoT Platform engineering opportunities.</p>
+          <div class="hairline-row">
+            <div class="text-[13px] font-mono text-[#595959]">05 · 2027 (PROJECTED)</div>
+            <div class="hairline-row-title text-[#111111]">B.Tech Degree Completion</div>
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Targeting high-impact Software Engineering, AI Systems, or IoT Platform engineering opportunities.
+            </p>
           </div>
-
         </div>
       </div>
 
     </section>
 
     <!-- ------------------------------------------------------------------- -->
-    <!-- VIEW 5: TECHNICAL SKILLS PAGE (9 DOMAINS)                           -->
+    <!-- VIEW 5: TECHNICAL SKILLS PAGE (9 DOMAINS + TERMINAL)                -->
     <!-- ------------------------------------------------------------------- -->
-    <section id="view-skills" class="hidden space-y-10">
-      
-      <div>
-        <span class="text-xs font-sans font-semibold uppercase tracking-widest text-[#2F5BFF]">Technical Inventory</span>
-        <h1 class="text-4xl sm:text-5xl font-serif text-[#111214] mt-1 mb-2">
-          Skills & Tooling in Practice
-        </h1>
-        <p class="text-base font-serif text-[#55585F] max-w-2xl">
-          Skills are organized by functional engineering domain with context explaining how each tool is applied in actual projects. Zero arbitrary percentage meters.
+    <section id="view-skills" class="hidden pt-28 pb-20 space-y-16">
+
+      <div class="editorial-split border-b border-black/15 pb-10">
+        <div>
+          <span class="section-label-muted">Technical Inventory</span>
+          <h1 class="text-[36px] sm:text-[52px] font-normal tracking-[-0.025em] text-[#111111] mt-2 leading-[1.06]">
+            Skills &amp; Tooling in Practice
+          </h1>
+        </div>
+        <p class="text-[16px] text-[#595959] leading-relaxed self-end">
+          Organized by functional engineering domain with project context and zero arbitrary percentage meters, paired with the interactive systems workstation terminal.
         </p>
       </div>
 
-      <!-- 9-Domain Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- Domain 1 -->
-        <div class="surface-panel rounded-[20px] p-6 hover-card">
-          <div class="text-xs font-sans font-semibold text-[#2F5BFF] mb-1">01. CORE LANGUAGES</div>
-          <h3 class="text-xl font-serif text-[#111214] mb-2">Programming Languages</h3>
-          <p class="text-xs font-sans text-[#55585F] leading-relaxed mb-4">
-            Python for AI/ML pipelines and FastAPI services; C++/C for ESP32 FreeRTOS firmware and direct hardware registers; TypeScript for type-safe full-stack code; SQL for normalized schema querying.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-ai">Python</span>
-            <span class="skill-pill skill-pill-iot">C++</span>
-            <span class="skill-pill skill-pill-ai">TypeScript</span>
-            <span class="skill-pill skill-pill-neutral">JavaScript</span>
-            <span class="skill-pill skill-pill-neutral">SQL</span>
-            <span class="skill-pill skill-pill-iot">C</span>
+      <!-- 9-Domain Numbered Hairline List -->
+      <div class="hairline-list">
+        <div class="hairline-row">
+          <div class="text-[13px] font-mono text-[#0972DD]">01 · CORE LANGUAGES</div>
+          <div class="hairline-row-title text-[#111111]">Programming Languages</div>
+          <div class="space-y-3">
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Python for AI/ML pipelines and FastAPI services; C++/C for ESP32 FreeRTOS firmware and hardware registers; TypeScript for type-safe full-stack code; SQL for normalized schema querying.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-pill skill-pill-ai">Python</span>
+              <span class="skill-pill skill-pill-iot">C++</span>
+              <span class="skill-pill skill-pill-ai">TypeScript</span>
+              <span class="skill-pill skill-pill-neutral">JavaScript</span>
+              <span class="skill-pill skill-pill-neutral">SQL</span>
+              <span class="skill-pill skill-pill-iot">C</span>
+            </div>
           </div>
         </div>
 
-        <!-- Domain 2 -->
-        <div class="surface-panel rounded-[20px] p-6 hover-card">
-          <div class="text-xs font-sans font-semibold text-[#2F5BFF] mb-1">02. USER INTERFACE</div>
-          <h3 class="text-xl font-serif text-[#111214] mb-2">Frontend Web Development</h3>
-          <p class="text-xs font-sans text-[#55585F] leading-relaxed mb-4">
-            Constructing modular, responsive web interfaces utilizing React Server Components for optimal first-load speeds and scalable design systems with Tailwind CSS.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-ai">React</span>
-            <span class="skill-pill skill-pill-ai">Next.js</span>
-            <span class="skill-pill skill-pill-neutral">Tailwind CSS</span>
-            <span class="skill-pill skill-pill-neutral">HTML5</span>
-            <span class="skill-pill skill-pill-neutral">CSS3</span>
+        <div class="hairline-row">
+          <div class="text-[13px] font-mono text-[#0972DD]">02 · USER INTERFACE</div>
+          <div class="hairline-row-title text-[#111111]">Frontend Web Development</div>
+          <div class="space-y-3">
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Modular, responsive interfaces utilizing React Server Components for fast first-load latency and clean design token systems with Tailwind CSS.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-pill skill-pill-ai">React</span>
+              <span class="skill-pill skill-pill-ai">Next.js</span>
+              <span class="skill-pill skill-pill-neutral">Tailwind CSS</span>
+              <span class="skill-pill skill-pill-neutral">HTML5</span>
+              <span class="skill-pill skill-pill-neutral">CSS3</span>
+            </div>
           </div>
         </div>
 
-        <!-- Domain 3 -->
-        <div class="surface-panel rounded-[20px] p-6 hover-card">
-          <div class="text-xs font-sans font-semibold text-[#2F5BFF] mb-1">03. BACKEND & APIS</div>
-          <h3 class="text-xl font-serif text-[#111214] mb-2">Backend Web & APIs</h3>
-          <p class="text-xs font-sans text-[#55585F] leading-relaxed mb-4">
-            Building high-performance asynchronous API endpoints in FastAPI with automatic OpenAPI docs, and Node.js/Express middleware for JWT auth and WebSocket telemetry.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-ai">Node.js</span>
-            <span class="skill-pill skill-pill-neutral">FastAPI</span>
-            <span class="skill-pill skill-pill-neutral">Express.js</span>
-            <span class="skill-pill skill-pill-neutral">REST APIs</span>
-            <span class="skill-pill skill-pill-neutral">WebSockets</span>
+        <div class="hairline-row">
+          <div class="text-[13px] font-mono text-[#0972DD]">03 · BACKEND &amp; APIS</div>
+          <div class="hairline-row-title text-[#111111]">Backend Web &amp; APIs</div>
+          <div class="space-y-3">
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              High-throughput asynchronous API endpoints in FastAPI with OpenAPI contracts, and Node.js/Express middleware for JWT auth and WebSocket telemetry.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-pill skill-pill-ai">Node.js</span>
+              <span class="skill-pill skill-pill-neutral">FastAPI</span>
+              <span class="skill-pill skill-pill-neutral">Express.js</span>
+              <span class="skill-pill skill-pill-neutral">REST APIs</span>
+              <span class="skill-pill skill-pill-neutral">WebSockets</span>
+            </div>
           </div>
         </div>
 
-        <!-- Domain 4 -->
-        <div class="surface-panel rounded-[20px] p-6 hover-card">
-          <div class="text-xs font-sans font-semibold text-[#2F5BFF] mb-1">04. STORAGE & DATA</div>
-          <h3 class="text-xl font-serif text-[#111214] mb-2">Databases & Data Storage</h3>
-          <p class="text-xs font-sans text-[#55585F] leading-relaxed mb-4">
-            Designing structured relational schemas in PostgreSQL for transactional integrity, MongoDB for flexible JSON telemetry ingestion, and SQLite for lightweight local storage.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-neutral">PostgreSQL</span>
-            <span class="skill-pill skill-pill-neutral">MongoDB</span>
-            <span class="skill-pill skill-pill-neutral">SQLite</span>
-            <span class="skill-pill skill-pill-neutral">Prisma ORM</span>
+        <div class="hairline-row">
+          <div class="text-[13px] font-mono text-[#0972DD]">04 · STORAGE &amp; DATA</div>
+          <div class="hairline-row-title text-[#111111]">Databases &amp; Data Storage</div>
+          <div class="space-y-3">
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Structured relational schemas in PostgreSQL for transactional integrity, MongoDB for flexible JSON telemetry ingestion, and SQLite for lightweight local storage.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-pill skill-pill-neutral">PostgreSQL</span>
+              <span class="skill-pill skill-pill-neutral">MongoDB</span>
+              <span class="skill-pill skill-pill-neutral">SQLite</span>
+              <span class="skill-pill skill-pill-neutral">Prisma ORM</span>
+            </div>
           </div>
         </div>
 
-        <!-- Domain 5 -->
-        <div class="surface-panel rounded-[20px] p-6 hover-card">
-          <div class="text-xs font-sans font-semibold text-[#2F8DF5] mb-1">05. MACHINE LEARNING</div>
-          <h3 class="text-xl font-serif text-[#111214] mb-2">ML & Computer Vision</h3>
-          <p class="text-xs font-sans text-[#55585F] leading-relaxed mb-4">
-            Data wrangling and rolling feature extraction for multivariate sensor streams using Pandas/NumPy; training unsupervised Isolation Forest models; deploying YOLO for object detection.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-agent">NumPy</span>
-            <span class="skill-pill skill-pill-agent">Pandas</span>
-            <span class="skill-pill skill-pill-agent">Scikit-learn</span>
-            <span class="skill-pill skill-pill-agent">YOLO</span>
+        <div class="hairline-row">
+          <div class="text-[13px] font-mono text-[#0972DD]">05 · MACHINE LEARNING</div>
+          <div class="hairline-row-title text-[#111111]">ML &amp; Computer Vision</div>
+          <div class="space-y-3">
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Rolling window feature extraction for multivariate sensor streams via Pandas/NumPy; unsupervised Isolation Forest anomaly detection; YOLO object detection.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-pill skill-pill-agent">NumPy</span>
+              <span class="skill-pill skill-pill-agent">Pandas</span>
+              <span class="skill-pill skill-pill-agent">Scikit-learn</span>
+              <span class="skill-pill skill-pill-agent">YOLO</span>
+            </div>
           </div>
         </div>
 
-        <!-- Domain 6 -->
-        <div class="surface-panel rounded-[20px] p-6 hover-card">
-          <div class="text-xs font-sans font-semibold text-[#2F8DF5] mb-1">06. AGENTIC AI</div>
-          <h3 class="text-xl font-serif text-[#111214] mb-2">AI Engineering & MCP</h3>
-          <p class="text-xs font-sans text-[#55585F] leading-relaxed mb-4">
-            Architecting custom MCP servers allowing AI agents to query developer databases and execute local tools safely; designing contextual RAG retrieval pipelines and structured prompt templates.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-agent">MCP Protocol</span>
-            <span class="skill-pill skill-pill-agent">FastMCP</span>
-            <span class="skill-pill skill-pill-agent">RAG</span>
-            <span class="skill-pill skill-pill-neutral">Pydantic</span>
+        <div class="hairline-row">
+          <div class="text-[13px] font-mono text-[#0972DD]">06 · AGENTIC AI</div>
+          <div class="hairline-row-title text-[#111111]">AI Engineering &amp; MCP</div>
+          <div class="space-y-3">
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Custom MCP servers enabling AI agents to query databases and execute local tools safely; contextual RAG retrieval pipelines and validated Pydantic schemas.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-pill skill-pill-agent">MCP Protocol</span>
+              <span class="skill-pill skill-pill-agent">FastMCP</span>
+              <span class="skill-pill skill-pill-agent">RAG</span>
+              <span class="skill-pill skill-pill-neutral">Pydantic</span>
+            </div>
           </div>
         </div>
 
-        <!-- Domain 7 -->
-        <div class="surface-panel rounded-[20px] p-6 hover-card">
-          <div class="text-xs font-sans font-semibold text-[#2F8DF5] mb-1">07. AUTOMATION</div>
-          <h3 class="text-xl font-serif text-[#111214] mb-2">Automation & Workflows</h3>
-          <p class="text-xs font-sans text-[#55585F] leading-relaxed mb-4">
-            Building multi-stage automated pipelines in n8n connecting incoming webhooks to AI model evaluations and notification endpoints; orchestrating scheduled background jobs.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-agent">n8n</span>
-            <span class="skill-pill skill-pill-neutral">Webhooks</span>
-            <span class="skill-pill skill-pill-neutral">AI Pipelines</span>
-            <span class="skill-pill skill-pill-neutral">Cron Jobs</span>
+        <div class="hairline-row">
+          <div class="text-[13px] font-mono text-[#0972DD]">07 · AUTOMATION</div>
+          <div class="hairline-row-title text-[#111111]">Automation &amp; Workflows</div>
+          <div class="space-y-3">
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Multi-stage automated workflows in n8n connecting incoming webhooks to AI model evaluations, notification endpoints, and scheduled background jobs.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-pill skill-pill-agent">n8n</span>
+              <span class="skill-pill skill-pill-neutral">Webhooks</span>
+              <span class="skill-pill skill-pill-neutral">AI Pipelines</span>
+              <span class="skill-pill skill-pill-neutral">Cron Jobs</span>
+            </div>
           </div>
         </div>
 
-        <!-- Domain 8 -->
-        <div class="surface-panel rounded-[20px] p-6 hover-card">
-          <div class="text-xs font-sans font-semibold text-[#E8244C] mb-1">08. EMBEDDED SYSTEMS</div>
-          <h3 class="text-xl font-serif text-[#111214] mb-2">Industrial IoT & Hardware</h3>
-          <p class="text-xs font-sans text-[#55585F] leading-relaxed mb-4">
-            Developing robust C++ firmware managing camera DVP interfaces, I2S digital audio recording, and PSRAM memory allocation; interfacing environmental sensors; publishing structured telemetry over MQTT.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-iot">ESP32-S3</span>
-            <span class="skill-pill skill-pill-iot">FreeRTOS</span>
-            <span class="skill-pill skill-pill-iot">MQTT</span>
-            <span class="skill-pill skill-pill-neutral">I2C / SPI</span>
+        <div class="hairline-row">
+          <div class="text-[13px] font-mono text-[#0972DD]">08 · EMBEDDED SYSTEMS</div>
+          <div class="hairline-row-title text-[#111111]">Industrial IoT &amp; Hardware</div>
+          <div class="space-y-3">
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              C++ firmware managing camera DVP interfaces, I2S digital audio recording, and PSRAM DMA allocation; sensor interfacing and structured MQTT telemetry.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-pill skill-pill-iot">ESP32-S3</span>
+              <span class="skill-pill skill-pill-iot">FreeRTOS</span>
+              <span class="skill-pill skill-pill-iot">MQTT</span>
+              <span class="skill-pill skill-pill-neutral">I2C / SPI</span>
+            </div>
           </div>
         </div>
 
-        <!-- Domain 9 -->
-        <div class="surface-panel rounded-[20px] p-6 hover-card">
-          <div class="text-xs font-sans font-semibold text-[#9A9DA5] mb-1">09. DEVOPS & TOOLS</div>
-          <h3 class="text-xl font-serif text-[#111214] mb-2">Developer Tools & Workflows</h3>
-          <p class="text-xs font-sans text-[#55585F] leading-relaxed mb-4">
-            Maintaining clean Git version control with atomic commits and feature branching; containerizing backend services with Docker; terminal-first workflows for debugging and microcontroller flashing.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="skill-pill skill-pill-neutral">Git / GitHub</span>
-            <span class="skill-pill skill-pill-neutral">Docker</span>
-            <span class="skill-pill skill-pill-neutral">Linux CLI</span>
-            <span class="skill-pill skill-pill-neutral">VS Code</span>
+        <div class="hairline-row">
+          <div class="text-[13px] font-mono text-[#595959]">09 · DEVOPS &amp; TOOLS</div>
+          <div class="hairline-row-title text-[#111111]">Developer Tools &amp; Workflows</div>
+          <div class="space-y-3">
+            <p class="text-[14px] text-[#595959] leading-relaxed">
+              Atomic Git workflows, containerization with Docker, and terminal-first debugging and microcontroller flashing environments.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-pill skill-pill-neutral">Git / GitHub</span>
+              <span class="skill-pill skill-pill-neutral">Docker</span>
+              <span class="skill-pill skill-pill-neutral">Linux CLI</span>
+              <span class="skill-pill skill-pill-neutral">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Systems Terminal (Moved from Home into Skills) -->
+      <div class="space-y-4 border-t border-black/15 pt-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="section-label-muted">Interactive CLI</span>
+            <h2 class="text-[26px] font-normal tracking-[-0.02em] text-[#111111] mt-1">
+              Workstation Systems Terminal
+            </h2>
+          </div>
+          <div class="text-[12px] font-mono text-[#595959]">
+            Type <code class="px-1.5 py-0.5 bg-[#EEEEEE] border border-black/10 text-[#065CB8]">help</code> for commands
           </div>
         </div>
 
+        <div class="border border-black/15 bg-[#EEEEEE] overflow-hidden">
+          <!-- Terminal Header & Quick Commands -->
+          <div class="px-5 py-3 border-b border-black/10 flex flex-wrap items-center justify-between gap-3 bg-[#FDFDFD]">
+            <span class="text-[12px] font-mono text-[#111111] font-medium">deepak@workstation:~ (bash)</span>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <button type="button" onclick="window.runTerminalCommand('stack')" class="px-2.5 py-1 rounded-full bg-[#EEEEEE] border border-black/10 hover:border-[#0972DD] text-[#111111] font-mono text-[11px] cursor-pointer">$ stack</button>
+              <button type="button" onclick="window.runTerminalCommand('projects')" class="px-2.5 py-1 rounded-full bg-[#EEEEEE] border border-black/10 hover:border-[#0972DD] text-[#111111] font-mono text-[11px] cursor-pointer">$ projects</button>
+              <button type="button" onclick="window.runTerminalCommand('gstack')" class="px-2.5 py-1 rounded-full bg-[#EEEEEE] border border-black/10 hover:border-[#0972DD] text-[#111111] font-mono text-[11px] cursor-pointer">$ gstack</button>
+              <button type="button" onclick="window.runTerminalCommand('mem')" class="px-2.5 py-1 rounded-full bg-[#EEEEEE] border border-black/10 hover:border-[#0972DD] text-[#111111] font-mono text-[11px] cursor-pointer">$ claude-mem</button>
+              <button type="button" onclick="window.runTerminalCommand('cops')" class="px-2.5 py-1 rounded-full bg-[#EEEEEE] border border-black/10 hover:border-[#0972DD] text-[#111111] font-mono text-[11px] cursor-pointer">$ career-ops</button>
+              <button type="button" onclick="window.runTerminalCommand('caveman')" class="px-2.5 py-1 rounded-full bg-[#EEEEEE] border border-black/10 hover:border-[#0972DD] text-[#111111] font-mono text-[11px] cursor-pointer">$ caveman</button>
+            </div>
+          </div>
+
+          <!-- Terminal Output Body -->
+          <div class="p-5 font-mono text-xs text-[#111111] min-h-[180px] max-h-[300px] overflow-y-auto space-y-2 bg-[#EEEEEE]">
+            <div class="text-[#595959]">
+              Deepak Sharma Systems Terminal v2.5 [Nagpur, IN]<br>
+              Try <button type="button" class="link-blue-mist font-semibold underline cursor-pointer" onclick="window.runTerminalCommand('stack')">stack</button>, <button type="button" class="link-blue-mist font-semibold underline cursor-pointer" onclick="window.runTerminalCommand('projects')">projects</button>, <button type="button" class="link-blue-mist font-semibold underline cursor-pointer" onclick="window.runTerminalCommand('gstack')">gstack</button>, <button type="button" class="link-blue-mist font-semibold underline cursor-pointer" onclick="window.runTerminalCommand('mem')">mem</button>, or <button type="button" class="link-blue-mist font-semibold underline cursor-pointer" onclick="window.runTerminalCommand('about')">about</button>.
+            </div>
+            <div id="terminal-output" aria-live="polite" class="space-y-1.5"></div>
+
+            <div class="terminal-prompt-row flex items-center gap-2 pt-2 border-t border-black/10 rounded-xs">
+              <span class="text-[#065CB8] font-bold" aria-hidden="true">$</span>
+              <label for="terminal-input" class="sr-only">Terminal command input</label>
+              <input id="terminal-input" name="terminalCommand" type="text" placeholder="Type command here…" class="terminal-input-bare bg-transparent border-none text-[#111111] w-full text-xs font-mono placeholder-[#595959]" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+        </div>
       </div>
 
     </section>
@@ -1491,91 +1292,93 @@
     <!-- ------------------------------------------------------------------- -->
     <!-- VIEW 6: CONTACT PAGE                                                -->
     <!-- ------------------------------------------------------------------- -->
-    <section id="view-contact" class="hidden space-y-12">
-      
-      <div class="max-w-2xl">
-        <span class="text-xs font-sans font-semibold uppercase tracking-widest text-[#2F5BFF]">Direct Inquiries</span>
-        <h1 class="text-4xl sm:text-5xl font-serif text-[#111214] mt-1 mb-2">
-          Let's Connect
-        </h1>
-        <p class="text-base font-serif text-[#55585F] leading-relaxed">
+    <section id="view-contact" class="hidden pt-28 pb-20 space-y-16">
+
+      <div class="editorial-split border-b border-black/15 pb-10">
+        <div>
+          <span class="section-label-muted">Direct Inquiries</span>
+          <h1 class="text-[36px] sm:text-[52px] font-normal tracking-[-0.025em] text-[#111111] mt-2 leading-[1.06]">
+            Let's Connect
+          </h1>
+        </div>
+        <p class="text-[16px] text-[#595959] leading-relaxed self-end">
           Open to software engineering opportunities, technical internships, and collaborative discussions on applied AI and Industrial IoT. Based in Nagpur, India; available for remote work and global relocation.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        <!-- Left: Direct Channels & Information -->
-        <div class="space-y-6">
-          
-          <div class="surface-panel rounded-[20px] p-8 space-y-5">
-            <h3 class="text-sm font-sans font-bold text-[#111214] uppercase tracking-wider">Direct Channels</h3>
-            
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+        <!-- Left: Direct Channels & Links -->
+        <div class="space-y-10">
+          <div class="border-t border-black/15 pt-6 space-y-5">
+            <h2 class="text-[13px] uppercase tracking-[0.06em] text-[#111111] font-medium">Direct Channels</h2>
+
             <div>
-              <div class="text-[11px] font-sans uppercase font-semibold text-[#9A9DA5] mb-1">Email Address</div>
+              <div class="text-[11px] font-mono uppercase text-[#595959] mb-1">Email Address</div>
               <div class="flex items-center gap-2">
-                <a href="mailto:ds269202@gmail.com" class="text-sm font-sans text-[#111214] hover:text-[#2F5BFF] select-all font-medium transition-colors">ds269202@gmail.com</a>
-                <button id="copy-email-btn" class="p-1.5 rounded-full bg-[#E9EBF0] hover:bg-[#E3E5EA] text-[#111214] text-xs transition-colors" title="Copy Email">
-                  📋
+                <a href="mailto:ds269202@gmail.com" class="text-[15px] text-[#111111] hover:text-[#0972DD] select-all font-medium transition-colors">ds269202@gmail.com</a>
+                <button id="copy-email-btn" type="button" class="w-8 h-8 inline-flex items-center justify-center rounded-full bg-[#EEEEEE] border border-black/10 hover:border-[#0972DD] text-[#111111] transition-colors cursor-pointer" title="Copy Email" aria-label="Copy email address ds269202@gmail.com">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="5" width="9" height="9" rx="1.5" />
+                    <path d="M11 3.5V2.5a1 1 0 0 0-1-1H2.5a1 1 0 0 0-1 1V10a1 1 0 0 0 1 1h1" />
+                  </svg>
                 </button>
               </div>
             </div>
 
             <div>
-              <div class="text-[11px] font-sans uppercase font-semibold text-[#9A9DA5] mb-1">Location</div>
-              <div class="text-sm font-sans text-[#111214] font-medium">Nagpur, Maharashtra, India</div>
-              <div class="text-[11px] text-[#2F5BFF] font-semibold font-sans mt-0.5">● Open to Relocation & Remote Roles</div>
+              <div class="text-[11px] font-mono uppercase text-[#595959] mb-1">Location</div>
+              <div class="text-[15px] text-[#111111] font-medium">Nagpur, Maharashtra, India</div>
+              <div class="text-[12px] text-[#0972DD] mt-0.5">Open to Relocation &amp; Remote Roles</div>
             </div>
 
             <div>
-              <div class="text-[11px] font-sans uppercase font-semibold text-[#9A9DA5] mb-1">Response Commitment</div>
-              <div class="text-xs font-sans text-[#55585F]">Within 24–48 business hours.</div>
+              <div class="text-[11px] font-mono uppercase text-[#595959] mb-1">Response Commitment</div>
+              <div class="text-[14px] text-[#595959]">Within 24–48 business hours.</div>
             </div>
           </div>
 
-          <!-- Professional Profiles -->
-          <div class="surface-panel rounded-[20px] p-8 space-y-3">
-            <h3 class="text-sm font-sans font-bold text-[#111214] uppercase tracking-wider mb-2">Profiles & Code</h3>
-            
-            <a href="https://github.com" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-[12px] bg-white border border-[#E3E5EA] hover:border-[#2F5BFF] text-xs font-sans font-medium text-[#111214] transition-colors shadow-sm">
+          <div class="border-t border-black/15 pt-6 space-y-2">
+            <h2 class="text-[13px] uppercase tracking-[0.06em] text-[#111111] font-medium mb-4">Profiles &amp; Code</h2>
+
+            <a href="https://github.com/Dsharma404" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-3 border-b border-black/10 text-[14px] text-[#111111] hover:text-[#0972DD] transition-colors">
               <span>GitHub Repositories</span>
-              <span class="text-[#2F5BFF]">↗</span>
+              <span class="text-[#0972DD]">↗</span>
             </a>
 
-            <a href="https://linkedin.com" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-[12px] bg-white border border-[#E3E5EA] hover:border-[#2F5BFF] text-xs font-sans font-medium text-[#111214] transition-colors shadow-sm">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-3 border-b border-black/10 text-[14px] text-[#111111] hover:text-[#0972DD] transition-colors">
               <span>LinkedIn Profile</span>
-              <span class="text-[#2F5BFF]">↗</span>
+              <span class="text-[#0972DD]">↗</span>
             </a>
 
-            <button onclick="window.showToast('Resume PDF asset will be linked upon host deployment.')" class="w-full flex items-center justify-between p-3 rounded-[12px] bg-white border border-[#E3E5EA] hover:border-[#2F5BFF] text-xs font-sans font-medium text-[#111214] transition-colors shadow-sm">
+            <button type="button" onclick="window.showToast('Resume PDF asset will be linked upon host deployment.')" class="w-full flex items-center justify-between py-3 border-b border-black/10 text-[14px] text-[#111111] hover:text-[#0972DD] transition-colors cursor-pointer text-left">
               <span>Download Official Resume [PDF]</span>
-              <span class="text-[#2F5BFF]">↓</span>
+              <span class="text-[#0972DD]">↓</span>
             </button>
           </div>
-
         </div>
 
         <!-- Right: Interactive Inquiry Form -->
-        <div class="lg:col-span-2 surface-panel rounded-[20px] p-8 sm:p-10">
-          <h3 class="text-2xl font-serif text-[#111214] mb-1">Send an Engineering Inquiry</h3>
-          <p class="text-sm font-sans text-[#55585F] mb-8">Fill out the fields below or email directly. All professional inquiries are answered.</p>
+        <div class="lg:col-span-2 border-t border-black/15 pt-6">
+          <h2 class="text-[26px] font-normal tracking-[-0.02em] text-[#111111] mb-1">Send an Engineering Inquiry</h2>
+          <p class="text-[14px] text-[#595959] mb-8">Fill out the fields below or email directly. All professional inquiries are answered.</p>
 
           <form id="contact-form" class="space-y-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label class="block text-xs font-sans font-semibold text-[#111214] mb-2">Your Name *</label>
-                <input id="form-name" type="text" required placeholder="e.g. Alex Morgan" class="input-field">
+                <label for="form-name" class="block text-[12px] font-medium text-[#111111] mb-2">Your Name *</label>
+                <input id="form-name" name="name" type="text" required autocomplete="name" placeholder="e.g. Alex Morgan" class="input-field">
               </div>
 
               <div>
-                <label class="block text-xs font-sans font-semibold text-[#111214] mb-2">Email Address *</label>
-                <input id="form-email" type="email" required placeholder="alex@company.com" class="input-field">
+                <label for="form-email" class="block text-[12px] font-medium text-[#111111] mb-2">Email Address *</label>
+                <input id="form-email" name="email" type="email" inputmode="email" required autocomplete="email" spellcheck="false" placeholder="alex@company.com" class="input-field">
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-sans font-semibold text-[#111214] mb-2">Inquiry Type *</label>
-              <select id="form-type" class="input-field">
+              <label for="form-type" class="block text-[12px] font-medium text-[#111111] mb-2">Inquiry Type *</label>
+              <select id="form-type" name="inquiryType" class="input-field">
                 <option value="internship">Software Engineering Internship / Full-Time Role</option>
                 <option value="freelance">Freelance / Contract Development Project</option>
                 <option value="collaboration">Technical Collaboration / Research Discussion</option>
@@ -1584,8 +1387,8 @@
             </div>
 
             <div>
-              <label class="block text-xs font-sans font-semibold text-[#111214] mb-2">Message / Project Requirements *</label>
-              <textarea id="form-message" rows="5" required placeholder="Briefly describe your team, requirements, or the role you are hiring for..." class="input-field"></textarea>
+              <label for="form-message" class="block text-[12px] font-medium text-[#111111] mb-2">Message / Project Requirements *</label>
+              <textarea id="form-message" name="message" rows="5" required placeholder="Briefly describe your team, requirements, or the role you are hiring for…" class="input-field"></textarea>
             </div>
 
             <button type="submit" class="btn-primary">
@@ -1598,13 +1401,15 @@
 
     </section>
 
+    </div>
+
   </main>
 
   <!-- ===================================================================== -->
   <!-- 3. PROJECT DETAIL SLIDE-OVER MODAL / DRAWER                           -->
   <!-- ===================================================================== -->
-  <div id="project-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-[#141828]/40 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true">
-    <div class="drawer-panel w-full max-w-3xl bg-white border-l border-[#E3E5EA] h-full overflow-y-auto p-8 sm:p-10 flex flex-col justify-between shadow-2xl">
+  <div id="project-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-[#171717]/50 backdrop-blur-xs flex justify-end" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="drawer-panel w-full max-w-3xl bg-[#FDFDFD] border-l border-black/15 h-full overflow-y-auto p-8 sm:p-10 flex flex-col justify-between">
       <div id="modal-body-content">
         <!-- Injected dynamically via app.js -->
       </div>
@@ -1612,65 +1417,56 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 4. GLOBAL FOOTER                                                      -->
+  <!-- 4. SECTION 8: GLOBAL FOOTER (--night-deep #121214)                    -->
   <!-- ===================================================================== -->
-  <footer id="site-footer" class="w-full border-t border-[#E3E5EA] bg-[#FAFBFD] mt-20" aria-label="Site Footer">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 lg:gap-10 text-sm font-sans">
-
-        <!-- Column 1: Identity -->
-        <div class="space-y-3.5">
-          <div class="font-serif text-2xl tracking-wide text-[#111214]">Deepak Sharma</div>
-          <p class="text-sm leading-relaxed max-w-xs text-[#6B707B]">
-            Full-Stack Developer, AI Systems Engineer, and Industrial IoT Developer. Bridging embedded silicon with modern cloud architectures.
+  <footer id="site-footer" class="augen-footer" data-nav-tone="dark" aria-label="Site Footer">
+    <div class="augen-footer-inner">
+      <div class="augen-footer-top">
+        <!-- Left Wordmark & Identity -->
+        <div class="space-y-4">
+          <div class="text-[28px] sm:text-[32px] font-normal tracking-[-0.02em] text-[#FDFDFD] leading-tight">
+            Deepak Sharma
+          </div>
+          <p class="text-[14px] text-[#A6A6AA] leading-relaxed max-w-sm">
+            Full-Stack Developer, AI Systems Engineer, and Industrial IoT Developer at Priyadarshini College of Engineering, Nagpur.
           </p>
-          <div class="text-xs flex items-center gap-1.5 text-[#6B707B]">
-            <span class="text-[#2F5BFF]">⌖</span> Nagpur, Maharashtra, India
+        </div>
+
+        <!-- Right Columns: 1.0 Pages & 2.0 Follow -->
+        <div class="augen-footer-cols">
+          <div class="space-y-3">
+            <div class="text-[12px] tracking-[0.04em] text-[#A6A6AA] pb-2 border-b border-white/10">1.0 Pages</div>
+            <ul class="space-y-2 text-[14px]">
+              <li><a href="#/" class="augen-footer-link">Home</a></li>
+              <li><a href="#/about" class="augen-footer-link">About</a></li>
+              <li><a href="#/projects" class="augen-footer-link">Projects (6 Case Studies)</a></li>
+              <li><a href="#/experience" class="augen-footer-link">Experience</a></li>
+              <li><a href="#/skills" class="augen-footer-link">Skills</a></li>
+              <li><a href="#/contact" class="augen-footer-link">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-[12px] tracking-[0.04em] text-[#A6A6AA] pb-2 border-b border-white/10">2.0 Follow</div>
+            <ul class="space-y-2 text-[14px]">
+              <li><a href="https://github.com/Dsharma404" target="_blank" rel="noopener noreferrer" class="augen-footer-link">GitHub</a></li>
+              <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="augen-footer-link">LinkedIn</a></li>
+              <li><a href="mailto:ds269202@gmail.com" class="augen-footer-link">ds269202@gmail.com</a></li>
+              <li><a href="#/contact" class="augen-footer-link">Resume</a></li>
+            </ul>
           </div>
         </div>
-
-        <!-- Column 2: Navigation -->
-        <div class="space-y-2.5 text-xs font-medium">
-          <div class="font-bold uppercase tracking-wider text-[#111214] pb-1.5 mb-2 border-b border-[#E3E5EA]">Navigation</div>
-          <div><a href="#/" class="footer-link">Home View</a></div>
-          <div><a href="#/about" class="footer-link">About Background</a></div>
-          <div><a href="#/projects" class="footer-link">All 5 Case Studies</a></div>
-          <div><a href="#/experience" class="footer-link">Timeline & Roles</a></div>
-          <div><a href="#/skills" class="footer-link">Technical Skills</a></div>
-          <div><a href="#/contact" class="footer-link">Contact Inquiry</a></div>
-        </div>
-
-        <!-- Column 3: Core Disciplines -->
-        <div class="space-y-2.5 text-xs">
-          <div class="font-bold uppercase tracking-wider text-[#111214] pb-1.5 mb-2 border-b border-[#E3E5EA]">Core Disciplines</div>
-          <div class="text-[#6B707B]">ESP32-S3 FreeRTOS Firmware</div>
-          <div class="text-[#6B707B]">Next.js & TypeScript Architecture</div>
-          <div class="text-[#6B707B]">Model Context Protocol (MCP)</div>
-          <div class="text-[#6B707B]">Industrial IoT MQTT Telemetry</div>
-          <div class="text-[#6B707B]">Scikit-learn Anomaly Pipelines</div>
-        </div>
-
-        <!-- Column 4: Connect & Verify -->
-        <div class="space-y-2.5 text-xs font-medium">
-          <div class="font-bold uppercase tracking-wider text-[#111214] pb-1.5 mb-2 border-b border-[#E3E5EA]">Connect & Verify</div>
-          <div><a href="https://github.com" target="_blank" rel="noopener" class="footer-link">GitHub Repositories ↗</a></div>
-          <div><a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-link">LinkedIn Profile ↗</a></div>
-          <div><a href="mailto:ds269202@gmail.com" class="footer-link">ds269202@gmail.com ↗</a></div>
-          <div><a href="#/contact" class="footer-link">Resume Download</a></div>
-        </div>
-
       </div>
-    </div>
 
-    <div class="w-full border-t border-[#E3E5EA] bg-[#F4F5F8] footer-bottom-bar">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between text-xs font-sans text-[#6B707B] gap-2">
-        <div>© 2024–2027 Deepak Sharma. All rights reserved.</div>
-        <div>Designed with clean craft: White Paper, Ink text, Cobalt accent.</div>
+      <div class="augen-footer-bottom">
+        <div>© 2024–2027 Deepak Sharma. Nagpur, Maharashtra, India.</div>
+        <div>B.Tech Industrial IoT · Silicon to Cloud</div>
       </div>
     </div>
   </footer>
 
-  <!-- Application Controller Scripts -->
+  <!-- Smooth Scroll (Lenis) + Application Controller Scripts -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script type="module" src="assets/js/app.js"></script>
 
 </body>

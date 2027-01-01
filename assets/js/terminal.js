@@ -28,7 +28,7 @@ export function initTerminal() {
     <div><span class="text-[#8B5CF6] font-semibold">├─ [Design Lead]</span>      UI/UX: 60 FPS Canvas, liquid elastic morphing, zero AI slop. <span class="text-emerald-500 font-bold">PASSED</span></div>
     <div><span class="text-[#10B981] font-semibold">├─ [QA Lead]</span>          Testing: Playwright headless browser E2E test suite. <span class="text-emerald-500 font-bold">100% PASS</span></div>
     <div><span class="text-[#F59E0B] font-semibold">├─ [Security Lead]</span>    Contracts: Strict Pydantic parameter validation & RBAC. <span class="text-emerald-500 font-bold">HARDENED</span></div>
-    <div><span class="text-emerald-400 font-semibold">└─ [Release Eng]</span>     Deployment: Production build verified. <span class="text-emerald-400 font-bold">SHIP-READY 🚀</span></div>
+    <div><span class="text-emerald-400 font-semibold">└─ [Release Eng]</span>     Deployment: Production build verified. <span class="text-emerald-400 font-bold">SHIP-READY</span></div>
   </div>
 </div>`,
 
@@ -61,7 +61,7 @@ export function initTerminal() {
   <div class="pl-2 space-y-0.5 text-[11px]">
     <div><span class="text-emerald-400">├─ Primary Profiles:</span>   Industrial IoT Engineer · Full-Stack Developer · Applied AI</div>
     <div><span class="text-emerald-400">├─ Academic Provenance:</span> B.Tech in IIoT, Priyadarshini College of Engg, Nagpur (2027)</div>
-    <div><span class="text-emerald-400">├─ Skill Verification:</span> 5/5 Case Studies with verifiable ASCII architectures & code</div>
+    <div><span class="text-emerald-400">├─ Skill Verification:</span> 6/6 Case Studies with verifiable ASCII architectures & code</div>
     <div><span class="text-emerald-400">├─ ATS Compatibility:</span>  <span class="text-emerald-400 font-bold">98.8 / 100</span> (Clean semantic tokens & schema match)</div>
     <div><span class="text-emerald-400">└─ Evaluation Status:</span>   <span class="text-[#2F5BFF] font-bold">RECOMMENDED CANDIDATE // INTERVIEW READY</span></div>
   </div>
@@ -71,12 +71,13 @@ export function initTerminal() {
 [FULL-STACK]      React, Next.js (App Router), TypeScript, Node.js, FastAPI
 [APPLIED AI]      Model Context Protocol (MCP), RAG, YOLO, Scikit-learn, n8n`,
 
-    projects: () => `1. <span class="text-amber-400 font-semibold">ESP32-S3 AI Smart Glasses Prototype</span> (Wearable edge AI & PSRAM DMA)
-2. <span class="text-emerald-400 font-semibold">Agentic AI & Custom MCP Server</span> (JSON-RPC 2.0 toolchain & n8n webhooks)
-3. <span class="text-blue-400 font-semibold">Industrial IoT Telemetry Platform</span> (Resilient edge filtering & WebSockets)
-4. <span class="text-slate-300 font-semibold">Production Full-Stack SaaS MVP</span> (Next.js App Router & RBAC)
-5. <span class="text-slate-300 font-semibold">ML Multivariate Anomaly Detection</span> (Scikit-learn Isolation Forests)
-Type <span class="text-amber-400">#/projects</span> in browser or use navigation to view full case studies.`,
+    projects: () => `1. <span class="text-sky-400 font-semibold">ESP32-S3 AI Smart Glasses Prototype</span> (7th Sem Final Year Project · 29-6-2026 to 30-11-2026)
+2. <span class="text-sky-400 font-semibold">Agentic AI & Custom MCP Server</span> (JSON-RPC 2.0 toolchain & n8n webhooks)
+3. <span class="text-sky-400 font-semibold">Industrial IoT Telemetry Platform</span> (Resilient edge filtering & WebSockets)
+4. <span class="text-sky-400 font-semibold">Production Full-Stack SaaS MVP</span> (Next.js App Router & RBAC)
+5. <span class="text-sky-400 font-semibold">ML Multivariate Anomaly Detection</span> (Scikit-learn Isolation Forests)
+6. <span class="text-sky-400 font-semibold">Technical Ghostwriting at RapidXAI (2025)</span> (LLM & Agentic systems editorial delivery)
+Type <span class="text-sky-400">#/projects</span> in browser or use navigation to view full case studies.`,
 
     about: () => `Deepak Sharma — Emerging Software & AI Engineer with an Industrial IoT Foundation.
 Pursuing B.Tech at Priyadarshini College of Engineering, Nagpur (2027).
