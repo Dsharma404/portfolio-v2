@@ -10,6 +10,7 @@ const modalContent = document.getElementById('modal-body-content');
 
 let scrollRafPending = false;
 let currentActiveRoute = 'home';
+let revealSweepFn = null;
 
 function updateAnnouncementAndNavTone() {
   const announcementPill = document.getElementById('hero-announcement');
@@ -43,7 +44,7 @@ function updateAnnouncementAndNavTone() {
 
 // 1. ROUTER & ADAPTIVE NAV CONTROLLER
 export function initRouter() {
-  function handleRoute() {
+  function handleRoute(isInitial = false) {
     const rawHash = window.location.hash || '';
     const prefersReduced =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,6 +57,10 @@ export function initRouter() {
         targetEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
         if (typeof targetEl.focus === 'function') {
           targetEl.focus({ preventScroll: true });
+        }
+        if (revealSweepFn) {
+          requestAnimationFrame(revealSweepFn);
+          setTimeout(revealSweepFn, 120);
         }
         return;
       }
@@ -87,7 +92,9 @@ export function initRouter() {
       }
     });
 
-    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    if (!isInitial) {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
 
     if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
       mobileDrawer.classList.add('hidden');
@@ -98,8 +105,8 @@ export function initRouter() {
     updateAnnouncementAndNavTone();
   }
 
-  window.addEventListener('hashchange', handleRoute);
-  handleRoute();
+  window.addEventListener('hashchange', () => handleRoute(false));
+  handleRoute(true);
 }
 
 // 2. NAVIGATION, SCROLL MOTION, PARALLAX & REVEALS
@@ -124,11 +131,29 @@ export function initHeroAndNav() {
     requestAnimationFrame(raf);
   }
 
-  // Blur-to-sharp staggered scroll reveals (trigger once per element)
-  const revealEls = document.querySelectorAll('.reveal-el');
+  // Fail-safe Blur-to-Sharp Scroll Reveals:
+  // Visible by default; hide only elements strictly below the viewport once JS runs,
+  // trigger slightly before entering viewport (rootMargin bottom +120px), and reveal on fast scroll / anchor jumps.
+  const revealEls = Array.from(document.querySelectorAll('.reveal-el'));
+  const REVEAL_PRELOAD_PX = 120;
+
+  function sweepReveals(observer) {
+    const triggerBottom = window.innerHeight + REVEAL_PRELOAD_PX;
+    for (const el of revealEls) {
+      if (el.classList.contains('is-revealed') || el.closest('section.hidden')) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerBottom) {
+        el.classList.add('is-revealed');
+        if (observer) observer.unobserve(el);
+      }
+    }
+  }
+
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach(el => el.classList.add('is-revealed'));
+    revealSweepFn = null;
   } else {
+    document.documentElement.classList.add('js-reveal-ready');
     const revealObs = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {
@@ -138,9 +163,23 @@ export function initHeroAndNav() {
           }
         });
       },
-      { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: `0px 0px ${REVEAL_PRELOAD_PX}px 0px` }
     );
-    revealEls.forEach(el => revealObs.observe(el));
+
+    const initialBottom = window.innerHeight + REVEAL_PRELOAD_PX;
+    revealEls.forEach(el => {
+      if (el.closest('section.hidden')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= initialBottom) {
+        // Already visible or passed on reload mid-page: keep immediately visible
+        el.classList.add('is-revealed');
+      } else {
+        el.classList.add('reveal-armed');
+        revealObs.observe(el);
+      }
+    });
+
+    revealSweepFn = () => sweepReveals(revealObs);
   }
 
   // Mid-left scroll-to-top button + gentle parallax on Section 4 Smart Glasses float
@@ -161,6 +200,7 @@ export function initHeroAndNav() {
       }
     }
 
+    if (revealSweepFn) revealSweepFn();
     updateAnnouncementAndNavTone();
 
     if (scrollTopBtn) {

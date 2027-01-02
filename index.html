@@ -12,15 +12,15 @@
   <!-- Preload Portrait Asset -->
   <link rel="preload" as="image" href="assets/images/portrait/portrait.webp" type="image/webp" fetchpriority="high">
 
-  <!-- Google Fonts: Inter Tight (300-500) + Inter fallback + Fira Code (non-blocking) -->
+  <!-- Google Fonts: Inter Tight (300-500) + Inter fallback + Newsreader (Editorial Serif) + Fira Code (non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter+Tight:wght@300;400;500&family=Inter:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter+Tight:wght@300;400;500&family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
     <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter+Tight:wght@300;400;500&family=Inter:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter+Tight:wght@300;400;500&family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
       rel="stylesheet">
   </noscript>
 
@@ -484,30 +484,22 @@
       <section id="view-about" class="hidden pt-28 pb-20 space-y-20">
 
         <!-- =================================================================== -->
-        <!-- CANONICAL PHYSICS LANYARD BADGE & HERO DISPLAY                      -->
+        <!-- EDITORIAL STUDIO PHOTOGRAPHY LANYARD BADGE HERO                     -->
         <!-- =================================================================== -->
-        <div id="lanyard-stage"
-          class="gallery-stage rounded-[12px] border border-black/10 min-h-[660px] sm:min-h-[720px] flex flex-col justify-between relative overflow-hidden select-none bg-[#EEEEEE]">
+        <div id="lanyard-stage" class="gallery-stage studio-lanyard-stage flex flex-col justify-between select-none">
 
-          <!-- Interactive Label -->
-          <div
-            class="absolute top-4 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#FDFDFD] border border-black/10 text-[11px] text-[#595959] font-medium tracking-[0.03em] flex items-center gap-2 pointer-events-none z-30">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#0972DD]"></span>
-            <span>Physics Lanyard · Drag, swing &amp; throw badge</span>
-          </div>
-
-          <!-- Top Header: Bio Statement & Academic Status -->
-          <div
-            class="w-full px-6 sm:px-12 pt-14 sm:pt-16 flex items-start justify-between gap-6 z-20 text-[14px] sm:text-[15px] text-[#111111] leading-relaxed">
-            <div class="max-w-[320px]">
-              <p class="m-0 text-[16px] sm:text-[18px] leading-relaxed font-normal">
+          <!-- Top Header: Editorial Serif Corner Bios -->
+          <div class="studio-corner-header">
+            <div class="studio-bio-left">
+              <p class="m-0 font-editorial-serif badge-corner-bio">
                 I design physical systems and the stories behind them.
-                <a href="#about-narrative" class="link-blue-mist hover:underline ml-1 text-[13px] font-mono">[more]</a>
+                <a href="#about-narrative"
+                  class="font-editorial-serif text-[#555555] hover:text-[#1C1C1C] underline decoration-[#888888] underline-offset-2 ml-0.5">[more]</a>
               </p>
             </div>
 
-            <div class="text-right max-w-[340px]">
-              <p class="m-0 text-[16px] sm:text-[18px] text-[#111111] leading-relaxed font-normal">
+            <div class="studio-bio-right">
+              <p class="m-0 font-editorial-serif badge-corner-bio">
                 B.Tech in Industrial Internet of Things (IIoT) at PCE Nagpur.
               </p>
             </div>
@@ -517,18 +509,27 @@
           <div id="lanyard-viewport" class="absolute inset-0 overflow-hidden pointer-events-none z-10"
             style="perspective: 1200px;">
 
-            <!-- SVG Lanyard Webbing Cord Layer -->
+            <!-- SVG Lanyard Webbing Cord Layer + Directional Studio Cast Shadow -->
             <svg id="lanyard-svg" aria-hidden="true"
               class="absolute inset-0 w-full h-full overflow-visible pointer-events-none">
               <defs>
                 <linearGradient id="strapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#191A1C" />
-                  <stop offset="25%" stop-color="#27282B" />
-                  <stop offset="50%" stop-color="#33353A" />
-                  <stop offset="75%" stop-color="#26272A" />
-                  <stop offset="100%" stop-color="#18191B" />
+                  <stop offset="0%" stop-color="#17181B" />
+                  <stop offset="22%" stop-color="#27292E" />
+                  <stop offset="50%" stop-color="#35383E" />
+                  <stop offset="78%" stop-color="#25272C" />
+                  <stop offset="100%" stop-color="#16171A" />
                 </linearGradient>
+
+                <filter id="strapDirectionalBlur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="8.5" />
+                </filter>
               </defs>
+
+              <g id="strap-shadow-group" filter="url(#strapDirectionalBlur)" opacity="0.16">
+                <path id="strap-shadow-left" fill="none" stroke="#0F172A" stroke-width="18" stroke-linecap="round" />
+                <path id="strap-shadow-right" fill="none" stroke="#0F172A" stroke-width="18" stroke-linecap="round" />
+              </g>
 
               <path id="strap-path-left" fill="none" stroke="url(#strapGrad)" stroke-width="16"
                 stroke-linecap="round" />
@@ -542,54 +543,56 @@
               class="absolute pointer-events-auto badge-interactive"
               style="width: 290px; height: 446px; top: 0; left: 0; transform-origin: 50% 33.5px; will-change: transform; transform-style: preserve-3d;">
 
-              <div id="badge-wall-shadow" class="absolute -inset-2.5 rounded-[24px] pointer-events-none -z-10"
-                style="background: radial-gradient(ellipse at 50% 50%, rgba(17, 17, 17, 0.14) 0%, rgba(17, 17, 17, 0.06) 65%, transparent 88%); filter: blur(14px); transform: translate3d(10px, 14px, -30px); transition: opacity 0.2s;">
+              <!-- Dynamic Directional Studio Wall Shadow -->
+              <div id="badge-wall-shadow" class="studio-wall-shadow"
+                style="background: radial-gradient(ellipse at 52% 52%, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.11) 58%, transparent 86%); filter: blur(18px); transform: translate3d(24px, 30px, -30px); transition: opacity 0.2s;">
               </div>
 
-              <!-- Transparent Acrylic PVC Badge Holder -->
+              <!-- Photorealistic Frosted PVC Badge Holder -->
               <div
-                class="badge-acrylic-sleeve w-full h-full p-2.5 flex flex-col justify-between overflow-hidden relative">
+                class="badge-acrylic-sleeve badge-pvc-realistic w-full h-full p-2.5 flex flex-col justify-between overflow-hidden relative">
 
-                <!-- Header Punch Section with 3 Holes -->
-                <div class="w-full h-[47px] flex items-center justify-between px-[25px] mb-1.5 relative">
-                  <div class="eyelet-hole w-[26px] h-[26px] rounded-full"></div>
-                  <div class="eyelet-hole w-[80px] h-[15px] rounded-full relative flex items-center justify-center">
+                <!-- Header Punch Section with 3 Recessed Holes + Heat-Weld Seam -->
+                <div class="w-full h-[46px] flex items-center justify-between px-[25px] mb-1.5 relative badge-pvc-header-seam">
+                  <div class="eyelet-hole eyelet-recessed w-[26px] h-[26px] rounded-full"></div>
+                  <div class="eyelet-hole eyelet-recessed w-[80px] h-[15px] rounded-full relative flex items-center justify-center">
                   </div>
-                  <div class="eyelet-hole w-[26px] h-[26px] rounded-full"></div>
+                  <div class="eyelet-hole eyelet-recessed w-[26px] h-[26px] rounded-full"></div>
                 </div>
 
-                <!-- White Paper Insert Card -->
-                <div
-                  class="bg-[#FDFDFD] w-full flex-1 rounded-[12px] p-5 flex flex-col justify-between border border-black/10 relative overflow-hidden">
+                <!-- Crisp White Paper Insert Card with Micro-Grain -->
+                <div class="badge-paper-insert w-full flex-1 p-5 flex flex-col justify-between relative overflow-hidden">
 
-                  <div class="pt-2">
-                    <div class="text-[52px] leading-[46px] tracking-[-0.03em] text-[#111111] font-normal m-0">
+                  <!-- Snug Editorial Serif Name Lockup -->
+                  <div class="pt-1 select-none">
+                    <div class="font-editorial-serif badge-insert-first">
                       Deepak
                     </div>
-                    <div
-                      class="text-[52px] leading-[46px] tracking-[-0.03em] text-[#0972DD] font-normal m-0 ml-[18px] mt-1">
+                    <div class="font-editorial-serif badge-insert-last">
                       Sharma
                     </div>
                   </div>
 
-                  <div class="mt-auto pt-6 pb-4">
-                    <div class="text-[11px] font-medium uppercase tracking-[0.10em] text-[#595959] mb-1">
-                      Currently
+                  <!-- Generous white negative space + Editorial Footer & Solid Micro-Pills -->
+                  <div class="mt-auto space-y-2.5">
+                    <div>
+                      <div class="font-editorial-serif badge-meta-label">
+                        Currently
+                      </div>
+                      <div class="font-editorial-serif badge-meta-val">
+                        B.Tech IIoT Engineering @ PCE
+                      </div>
                     </div>
-                    <div class="text-[12px] font-medium text-[#111111] leading-tight flex items-center gap-1">
-                      <span>B.Tech IIoT Engineering @ PCE</span>
-                      <span class="text-[#0972DD] text-[11px]">↗</span>
-                    </div>
-                  </div>
 
-                  <div class="pt-2 border-t border-black/10">
-                    <div class="text-[11px] font-medium uppercase tracking-[0.10em] text-[#595959] mb-2">
-                      Focus &amp; Practice
-                    </div>
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="skill-pill skill-pill-ai">Full-Stack &amp; AI</span>
-                      <span class="skill-pill skill-pill-iot">ESP32-S3 IoT</span>
-                      <span class="skill-pill skill-pill-agent">Agentic MCP</span>
+                    <div class="pt-1">
+                      <div class="font-editorial-serif badge-meta-label mb-1">
+                        Focus &amp; Practice
+                      </div>
+                      <div class="badge-micro-row">
+                        <span class="badge-micro-pill badge-micro-black">Full-Stack &amp; AI</span>
+                        <span class="badge-micro-pill badge-micro-red">ESP32-S3 IoT</span>
+                        <span class="badge-micro-pill badge-micro-indigo">Agentic MCP</span>
+                      </div>
                     </div>
                   </div>
 
@@ -606,79 +609,79 @@
               class="absolute inset-0 w-full h-full overflow-visible pointer-events-none z-30">
               <defs>
                 <linearGradient id="chromeTubular" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#8A8D93" />
-                  <stop offset="22%" stop-color="#E4E6EA" />
+                  <stop offset="0%" stop-color="#767A80" />
+                  <stop offset="22%" stop-color="#ECEEF2" />
                   <stop offset="48%" stop-color="#FFFFFF" />
-                  <stop offset="72%" stop-color="#C8CCD2" />
-                  <stop offset="90%" stop-color="#7B7E84" />
-                  <stop offset="100%" stop-color="#585B60" />
+                  <stop offset="72%" stop-color="#C6CAD0" />
+                  <stop offset="90%" stop-color="#6F737A" />
+                  <stop offset="100%" stop-color="#4A4D52" />
                 </linearGradient>
 
                 <linearGradient id="chromeVerticalCup" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#F2F3F5" />
+                  <stop offset="0%" stop-color="#F7F8FA" />
                   <stop offset="35%" stop-color="#B0B4BA" />
-                  <stop offset="68%" stop-color="#52555A" />
-                  <stop offset="100%" stop-color="#D8DCE0" />
+                  <stop offset="68%" stop-color="#4B4E54" />
+                  <stop offset="100%" stop-color="#DDE1E6" />
                 </linearGradient>
 
                 <linearGradient id="chromeShank" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#7C7F84" />
-                  <stop offset="24%" stop-color="#D2D5DA" />
+                  <stop offset="0%" stop-color="#70747A" />
+                  <stop offset="24%" stop-color="#DADDE2" />
                   <stop offset="50%" stop-color="#FFFFFF" />
-                  <stop offset="74%" stop-color="#C2C5CA" />
-                  <stop offset="100%" stop-color="#73767B" />
+                  <stop offset="74%" stop-color="#BFC3C9" />
+                  <stop offset="100%" stop-color="#696D73" />
                 </linearGradient>
 
                 <linearGradient id="chromeProng" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#707378" />
-                  <stop offset="26%" stop-color="#DCE0E4" />
+                  <stop offset="0%" stop-color="#6B6E74" />
+                  <stop offset="26%" stop-color="#E2E5E9" />
                   <stop offset="52%" stop-color="#FFFFFF" />
-                  <stop offset="78%" stop-color="#B8BBC0" />
-                  <stop offset="100%" stop-color="#75787D" />
+                  <stop offset="78%" stop-color="#B5B9C0" />
+                  <stop offset="100%" stop-color="#6E7278" />
                 </linearGradient>
 
                 <filter id="hookAmbientShadow" x="-90%" y="-40%" width="280%" height="240%">
-                  <feDropShadow dx="12" dy="14" stdDeviation="5" flood-color="#000000" flood-opacity="0.08" />
+                  <feDropShadow dx="16" dy="22" stdDeviation="6.5" flood-color="#0F172A" flood-opacity="0.14" />
+                  <feDropShadow dx="3" dy="4" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.10" />
                 </filter>
               </defs>
 
               <g id="clasp-assembly" filter="url(#hookAmbientShadow)">
                 <rect x="-9" y="-124" width="18" height="34" rx="1.5" fill="url(#strapGrad)" />
-                <line x1="-8" y1="-114" x2="8" y2="-114" stroke="#121315" stroke-width="1.2" />
-                <line x1="-8" y1="-112.8" x2="8" y2="-112.8" stroke="#3E4046" stroke-width="0.6" opacity="0.55" />
+                <line x1="-8" y1="-114" x2="8" y2="-114" stroke="#111214" stroke-width="1.2" />
+                <line x1="-8" y1="-112.8" x2="8" y2="-112.8" stroke="#454850" stroke-width="0.6" opacity="0.65" />
                 <path d="M -9.5 -74 L 9.5 -74 L 5.8 -62 L -5.8 -62 Z" fill="url(#chromeVerticalCup)" stroke="#686B70"
                   stroke-width="0.5" />
-                <rect x="-5.8" y="-65" width="11.6" height="3.8" rx="1.2" fill="#46494E" />
-                <line x1="-5.2" y1="-61.8" x2="5.2" y2="-61.8" stroke="#FFFFFF" stroke-width="0.9" opacity="0.85" />
+                <rect x="-5.8" y="-65" width="11.6" height="3.8" rx="1.2" fill="#43464C" />
+                <line x1="-5.2" y1="-61.8" x2="5.2" y2="-61.8" stroke="#FFFFFF" stroke-width="1" opacity="0.9" />
                 <path
                   d="M -11 -99.5 C -14.5 -99.5, -17.5 -97.5, -17.5 -93.5 L -17.5 -84 C -17.5 -76, -12.5 -72.5, -5.5 -72.5 L 5.5 -72.5 C 12.5 -72.5, 17.5 -76, 17.5 -84 L 17.5 -93.5 C 17.5 -97.5, 14.5 -99.5, 11 -99.5"
-                  fill="none" stroke="#6E7176" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+                  fill="none" stroke="#66696F" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
                 <path
                   d="M -11 -99.5 C -14.5 -99.5, -17.5 -97.5, -17.5 -93.5 L -17.5 -84 C -17.5 -76, -12.5 -72.5, -5.5 -72.5 L 5.5 -72.5 C 12.5 -72.5, 17.5 -76, 17.5 -84 L 17.5 -93.5 C 17.5 -97.5, 14.5 -99.5, 11 -99.5"
                   fill="none" stroke="url(#chromeTubular)" stroke-width="4.2" stroke-linecap="round"
                   stroke-linejoin="round" />
                 <path
                   d="M -15.4 -94 L -15.4 -84 C -15.4 -77.8, -11.5 -74.6, -5.2 -74.6 L 5.2 -74.6 C 11.5 -74.6, 15.4 -77.8, 15.4 -84 L 15.4 -94"
-                  fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.88" />
-                <rect x="-4" y="-61.5" width="8" height="21" rx="1" fill="url(#chromeShank)" stroke="#92959A"
+                  fill="none" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" opacity="0.92" />
+                <rect x="-4" y="-61.5" width="8" height="21" rx="1" fill="url(#chromeShank)" stroke="#8F939A"
                   stroke-width="0.55" />
-                <rect x="-4.5" y="-40.5" width="9" height="14.5" rx="1.2" fill="url(#chromeShank)" stroke="#888B90"
+                <rect x="-4.5" y="-40.5" width="9" height="14.5" rx="1.2" fill="url(#chromeShank)" stroke="#84888F"
                   stroke-width="0.55" />
                 <line x1="-4.2" y1="-36.5" x2="4.2" y2="-36.5" stroke="#7A7D82" stroke-width="0.7" opacity="0.45" />
                 <line x1="-4.2" y1="-27.5" x2="4.2" y2="-27.5" stroke="#7A7D82" stroke-width="0.7" opacity="0.45" />
                 <path d="M -3.2 -26 L -3.2 0.3 C -3.2 4.6, 3.2 4.6, 3.2 0.3 L 3.2 -26 Z" fill="url(#chromeProng)"
-                  stroke="#74777C" stroke-width="0.65" />
-                <line x1="0.2" y1="-60" x2="0.2" y2="2.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"
-                  opacity="0.92" />
+                  stroke="#707379" stroke-width="0.65" />
+                <line x1="0.3" y1="-60" x2="0.3" y2="2.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"
+                  opacity="0.95" />
               </g>
             </svg>
           </div>
 
-          <!-- Bottom Giant Static Name in Background -->
-          <div class="static-name-hero select-none">
-            <span
-              class="font-hero-name-condensed leading-none text-[#111111] font-normal whitespace-nowrap text-center">
-              DEEPAK SHARMA
+          <!-- Bottom Massive Edge-to-Edge Editorial Serif Wordmark -->
+          <div class="static-name-hero static-name-editorial select-none">
+            <span class="font-editorial-wordmark">
+              Deepak Sharma
             </span>
           </div>
         </div>

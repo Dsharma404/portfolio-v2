@@ -9,6 +9,9 @@ export function initLanyardBadge() {
   const root = document.getElementById('badge-root');
   const leftStrap = document.getElementById('strap-path-left');
   const rightStrap = document.getElementById('strap-path-right');
+  const leftStrapShadow = document.getElementById('strap-shadow-left');
+  const rightStrapShadow = document.getElementById('strap-shadow-right');
+  const strapShadowGroup = document.getElementById('strap-shadow-group');
   const clasp = document.getElementById('clasp-assembly');
   const sheen = document.getElementById('badge-sheen');
   const wallShadow = document.getElementById('badge-wall-shadow');
@@ -101,25 +104,55 @@ export function initLanyardBadge() {
     };
   }
 
+  // Natural Studio Resting Pose (top-left studio light, subtle natural asymmetric drape)
+  const REST_OFFSET_X = 36;
+  const REST_OFFSET_Y = 200;
+  const REST_COM_OFFSET_X = 96; // Natural ~18deg tilted resting pose
+  const REST_COM_OFFSET_Y = Math.sqrt(comDist * comDist - (REST_COM_OFFSET_X - REST_OFFSET_X) ** 2);
+
   function snapToRest() {
-    slotX = anchorX;
-    slotY = restLength;
+    slotX = anchorX + REST_OFFSET_X;
+    slotY = REST_OFFSET_Y;
     prevSlotX = slotX;
     prevSlotY = slotY;
 
-    comX = anchorX;
-    comY = restLength + comDist;
+    comX = anchorX + REST_COM_OFFSET_X;
+    comY = slotY + REST_COM_OFFSET_Y;
     prevComX = comX;
     prevComY = comY;
 
     currentRopeLimit = restLength;
-    cardAngle = 0;
-    claspAngle = 0;
-    tiltX = 0;
-    tiltY = 0;
+    cardAngle = (-Math.atan2(comX - slotX, comY - slotY) * 180) / Math.PI;
+    claspAngle = (-Math.atan2(slotX - anchorX, slotY - anchorY) * 180) / Math.PI;
+    tiltX = 2.0;
+    tiltY = -3.0;
     velTiltX = 0;
     velTiltY = 0;
     isActive = false;
+  }
+
+  function triggerInitialSway() {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      snapToRest();
+      renderFrame(1.0);
+      return;
+    }
+    // Gentle organic studio settle from a slightly deeper angle into the resting pose
+    slotX = anchorX + REST_OFFSET_X + 12;
+    slotY = REST_OFFSET_Y - 2;
+    prevSlotX = slotX - 2;
+    prevSlotY = slotY;
+    comX = anchorX + REST_COM_OFFSET_X + 34;
+    comY = slotY + REST_COM_OFFSET_Y - 6;
+    prevComX = comX - 4;
+    prevComY = comY;
+    tiltX = 3.5;
+    tiltY = -6.0;
+    velTiltX = 0;
+    velTiltY = 0;
+    isActive = true;
+    wakePhysicsLoop();
   }
 
   function wakePhysicsLoop() {
@@ -357,9 +390,15 @@ export function initLanyardBadge() {
     }
 
     if (wallShadow) {
-      const shadowDistX = 14 + (slotX - anchorX) * 0.08 - tiltY * 0.35;
-      const shadowDistY = 20 + Math.max(0, restLength - slotY) * 0.12 + Math.abs(tiltX) * 0.35;
-      wallShadow.style.transform = `translate3d(${shadowDistX.toFixed(1)}px, ${shadowDistY.toFixed(1)}px, -30px) scale(0.98)`;
+      // Directional top-left studio light -> shadow casts down and right (+X, +Y)
+      const liftRatio = Math.min(1.5, Math.max(0, (restLength - slotY) / 140 + (Math.abs(tiltY) + Math.abs(tiltX)) / 50));
+      const shadowDistX = 22 + (slotX - anchorX) * 0.10 - tiltY * 0.42 + liftRatio * 10;
+      const shadowDistY = 26 + Math.max(0, restLength - slotY) * 0.16 + Math.abs(tiltX) * 0.42 + liftRatio * 10;
+      const blurPx = 15 + liftRatio * 8;
+      const opacityVal = Math.max(0.45, Math.min(0.95, 0.85 - liftRatio * 0.25));
+      wallShadow.style.transform = `translate3d(${shadowDistX.toFixed(1)}px, ${shadowDistY.toFixed(1)}px, -30px) scale(${(0.97 + liftRatio * 0.03).toFixed(3)})`;
+      wallShadow.style.filter = `blur(${blurPx.toFixed(1)}px)`;
+      wallShadow.style.opacity = opacityVal.toFixed(2);
     }
 
     const claspRad = (claspAngle * Math.PI) / 180;
@@ -388,6 +427,14 @@ export function initLanyardBadge() {
 
     leftStrap.setAttribute('d', dLeft);
     rightStrap.setAttribute('d', dRight);
+
+    if (leftStrapShadow && rightStrapShadow && strapShadowGroup) {
+      const shX = 20 + Math.max(0, restLength - slotY) * 0.09;
+      const shY = 24 + Math.max(0, restLength - slotY) * 0.11;
+      leftStrapShadow.setAttribute('d', dLeft);
+      rightStrapShadow.setAttribute('d', dRight);
+      strapShadowGroup.setAttribute('transform', `translate(${shX.toFixed(1)}, ${shY.toFixed(1)})`);
+    }
 
     clasp.setAttribute('transform', `translate(${slotX.toFixed(2)}, ${slotY.toFixed(2)}) rotate(${claspAngle.toFixed(2)}, 0, 0)`);
   }
@@ -570,14 +617,17 @@ export function initLanyardBadge() {
     if (!isDragging && currentRopeLimit <= restLength + 0.5) {
       const speedSlot = Math.hypot(slotX - prevSlotX, slotY - prevSlotY) / subDt;
       const speedCom = Math.hypot(comX - prevComX, comY - prevComY) / subDt;
-      const distFromRest = Math.hypot(slotX - anchorX, slotY - restLength) + Math.abs(comX - anchorX);
+      const targetSlotX = anchorX + REST_OFFSET_X;
+      const targetComX = anchorX + REST_COM_OFFSET_X;
+      const targetAngle = (-Math.atan2(targetComX - targetSlotX, REST_COM_OFFSET_Y) * 180) / Math.PI;
+      const distFromRest = Math.hypot(slotX - targetSlotX, slotY - REST_OFFSET_Y) + Math.abs(comX - targetComX);
       if (
         speedSlot < 5.0 &&
         speedCom < 5.0 &&
         distFromRest < 2.2 &&
-        Math.abs(cardAngle) < 0.35 &&
-        Math.abs(tiltY) < 0.25 &&
-        Math.abs(tiltX) < 0.25
+        Math.abs(cardAngle - targetAngle) < 0.4 &&
+        Math.abs(tiltY + 3.0) < 0.4 &&
+        Math.abs(tiltX - 2.0) < 0.4
       ) {
         snapToRest();
         renderFrame(1.0);
@@ -589,6 +639,5 @@ export function initLanyardBadge() {
     rafId = requestAnimationFrame(stepPhysics);
   }
 
-  snapToRest();
-  renderFrame(1.0);
+  triggerInitialSway();
 }
